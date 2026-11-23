@@ -53,6 +53,119 @@ body {
   color: #f1f1f1;
 }
 
+/* modal styling */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border: 1px solid black;
+  min-width: 300px;
+}
+
+/* Styles links to look like buttons, can also be used for regular buttons */
+.nav_btn {
+  margin-left: .5rem;
+  padding: 0px 10px;
+  height: 2rem;
+  width: auto;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-family: Arial;
+  background-color: white;
+  cursor: pointer;
+}
+
+.nav_btn:hover {
+  background-color: #f9eed4;
+}
+/* Style for the save button */
+.nav_btn:active {
+  background-color: #f9eed4;
+}
+
+.primary_btn {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #e7e7e7;
+  color: black;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  position: relative;
+  width: auto;
+}
+
+.primary_btn:hover {
+  background-color: #f9eed4;
+}
+
+/*List styling*/
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.list-row {
+  border-radius: 3px;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  padding: 0;
+  border: 1px solid black;
+  background: #fffbf2;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-row > span {
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.list-row:hover {
+  background: #F2EBDD;
+}
+
+.list-number{
+  width: 15px;
+  border-right: 1px solid black;
+  display: flex;
+  justify-content: center;
+}
+
+.list-row > .list-label {
+  flex: 1;
+}
+
+/* projects styling */
+.projects{
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.projects-button{
+  margin-bottom: 20px;
+}
+
 /* workshop styling */
 
 
@@ -67,6 +180,7 @@ body {
   background: var(--chrome-surface-bg) !important;
   color: var(--chrome-surface-text);
   border-bottom: 1px solid black;
+  padding: .5rem;
 }
 
 /* workspace styling */
@@ -79,9 +193,9 @@ body {
 }
 
 .workspace .navbar {
-  display: grid;
+  display: flex;
   width: 100%;
-  grid-template-columns: auto auto 1fr;
+  flex-direction: row;
   z-index: 5;
   border-bottom: 1px solid black;
   background-color: #fffbf2;
@@ -106,12 +220,18 @@ body {
 }
 
 .drop-button {
+  padding: 0px 10px;
   height: 2rem;
-  width: 6rem;
+  width: auto;
   border-radius: 16px;
   font-size: 0.95rem;
   font-family: Arial;
   background-color: white;
+  cursor: pointer;
+}
+
+.drop-button:hover {
+  background-color: #f9eed4;
 }
 
 .drop-list {

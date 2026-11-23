@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { getLeaves } from 'react-mosaic-component';
-import { PANELS } from '../panels/registry';
-import MosaicWorkspace from './MosaicWorkspace';
-import Dropdown from './Dropdown';
-import SearchBar from './SearchBar';
-import Sidebar from './Sidebar';
+import { PANELS } from '../../panels/registry';
+import MosaicWorkspace from '../MosaicWorkspace';
+import Dropdown from '../Dropdown';
+import DropdownList from '../children/DropdownList';
+import SearchBar from '../SearchBar';
+import Sidebar from '../Sidebar';
+import Button from '../Button';
 
-import { useAuth } from "../authorization";
+import { useAuth } from "../../authorization";
 import { useNavigate } from "react-router-dom";
 
 const Workspace = () => {
@@ -37,9 +39,12 @@ async function loadWorkspace(userId) {
             navigate("/SignIn");
             return null;
           }
-          if (res.status === 404) return null;
+          if (res.status === 404) {
+            navigate("/Projects");
+            return null;
+          }
           if (!res.ok) throw new Error(`Store request failed ${res.status}`);
-          return res.json(true);
+          return res.json();
         }).then((store) => {
           const saved = store?.layout ?? {};
           setLayout(saved.layout ?? null);
@@ -89,6 +94,10 @@ async function loadWorkspace(userId) {
     return saved;
   }
 
+  function changeName(){
+
+  }
+
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
@@ -117,8 +126,12 @@ async function loadWorkspace(userId) {
     <div className="workspace">
       <Sidebar/>
       <div className="navbar">
-        <Dropdown registry={favoritePanels} onSelect={addPanel} title="Favorites" emptyMessage="Add panels to favorites using the star in the search menu"/>  {/* this passes the data from onSelect inside of AddPanel to the function addPanel */}
+        <Dropdown title="Favorites">
+          <DropdownList registry={favoritePanels} onSelect={addPanel} emptyMessage="Add panels to favorites using the star in the search menu"/>
+        </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
+        <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
+        <Button onClick={changeName} className='nav_btn'>Rename</Button>
       </div>
       <div className="mosaic-workspace">
         <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
