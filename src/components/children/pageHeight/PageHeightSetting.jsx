@@ -1,7 +1,7 @@
-import { useSTate, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { UNITS } from "./pageHeight";
 
-const PageHeight = ({ value, onChange }) => {
+const PageHeightSetting = ({ value, onChange }) => {
     const [draftAmount, setDraftAmount] = useState(String(value.amount));
     const [draftUnit, setDraftUnit] = useState(value.unit);
 
@@ -14,7 +14,7 @@ const PageHeight = ({ value, onChange }) => {
         e.preventDefault();
         const parsed = parseInt(draftAmount, 10);
         const min = UNITS[draftUnit].min;  
-        const amount = Number.isNAN(parsed) ? min : Math.max(parsed, min);
+        const amount = Number.isNaN(parsed) ? min : Math.max(parsed, min);
         setDraftAmount(String(amount));
         onChange({ amount, unit: draftUnit });
     };
@@ -30,7 +30,7 @@ const PageHeight = ({ value, onChange }) => {
                 value={draftAmount}
                 onChange={(e) => setDraftAmount(e.target.value)}
             />
-            {object.entries(UNITS).map(([unit, { label }]) => (
+            {Object.entries(UNITS).map(([unit, { label }]) => (
                 <label key={unit}>
                     <input
                         type="radio"
@@ -46,4 +46,4 @@ const PageHeight = ({ value, onChange }) => {
     );
 };
 
-export default PageHeight;
+export default PageHeightSetting;

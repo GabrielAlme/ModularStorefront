@@ -29,7 +29,7 @@ router.get('/', requireAuth, async (req, res) => {
 router.get("/me", requireAuth, async (req, res) => {
     try {
         const { rows } = await pool.query(
-            `SELECT s.store_id, s.slug, s.layout s.height FROM users u
+            `SELECT s.store_id, s.slug, s.layout, s.height FROM users u
              JOIN stores s ON s.owner_id = u.user_id AND s.store_id = u.active_store
              WHERE u.user_id = $1`,
             [req.user.id]
@@ -64,11 +64,11 @@ router.put("/me/layout", requireAuth, async (req, res) => {
 });
 
 //route for updating the page height
-router.patch("/me/:storeId/height", requireAuth, async (req, res) => {
+router.patch("/me/height", requireAuth, async (req, res) => {
     try {
         const { rowCount } = await pool.query(
-            "UPDATE stores SET height = $1 WHERE store_id = $2 AND owner_id = $3",
-            [JSON.stringify(req.body.height), req.params.storeId, req.user.id]
+            "UPDATE stores SET height = $1 WHERE owner_id = $2 AND store_id = (SELECT active_store FROM users WHERE user_id = $2)",
+            [JSON.stringify(req.body.height), req.user.id]
         );
 
         if (rowCount === 0) {
@@ -87,7 +87,7 @@ router.patch("/me/:storeId/height", requireAuth, async (req, res) => {
 router.get("/:slug", async (req, res) => {
     try {
         const { rows } = await pool.query(
-            "SELECT store_id, slug, layout, height FROM stores WHERE slug = $1"
+            "SELECT store_id, slug, layout, height FROM stores WHERE slug = $1",
             [req.params.slug.toLowerCase()]
         );
         if (rows.length === 0) {

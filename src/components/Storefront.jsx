@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import PanelRender from "./PanelRender";
+import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from "./children/pageHeight/pageHeight";
 
 
 
@@ -22,7 +23,11 @@ const Storefront = () => {
   const site = store.layout;
   if (site.layout == null) return <p>This store is still being set up. Come back later.</p>;
   console.log("site", site);
-  return <PanelRender node={site.layout} panels={site.panels} />;
+  return (
+    <div style= {{ height: pageHeightToCss(store.height ?? DEFAULT_PAGE_HEIGHT) }}>
+      <PanelRender node={site.layout} panels={site.panels} />
+    </div>
+  );
 }
 
 export default Storefront
