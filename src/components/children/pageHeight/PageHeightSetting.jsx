@@ -22,8 +22,9 @@ const PageHeightSetting = ({ value, onChange }) => {
     const unchanged = draftUnit === value.unit && draftAmount === String(value.amount);
 
     return (
-        <form className="drop-list" onSubmit={confirm} noValidate>
-            <input
+        <form className="form-style" onSubmit={confirm} noValidate>
+            <input 
+                className="input-style"
                 type="number"
                 min={UNITS[draftUnit].min}
                 step="1"
