@@ -22,6 +22,8 @@ const Workspace = () => {
   const nextId = useRef(1);
   const [isOpen, setIsOpen] = useState(false);
   const [newName, setNewName] = useState("");
+  const [error, setError] = useState("");
+  
 
 
 // functions and use states related to loading the workspace panels
@@ -67,9 +69,22 @@ async function loadWorkspace(userId) {
       body: JSON.stringify({ layout: newLayout }),
     }).catch(console.error)
   };
-
-  async function changeName() {
-    
+//function for changing the name of the currently loaded store
+  async function changeName(name) {
+    try { 
+      fetch("/api/changeName", {
+        method: "POST",
+        headers: { "Content_Type": "application/json" },
+        body: JSON.stringify(name)
+      });
+      if(!response.ok) {
+        setError(data.error);
+        return;
+      }
+      alert("Successfully renamed store!");
+    } catch(error) {
+      setError("Could not reach server");
+    }
   }
 
   useEffect(() => {
@@ -144,7 +159,7 @@ async function loadWorkspace(userId) {
             onChange={(e) => setNewName(e.target.value())}
           />
           <div>
-            <Button onClick={changeName} className='nav_btn'>Save</Button>
+            <Button onClick={changeName(newName)} className='nav_btn'>Save</Button>
             <Button onClick={() => setIsOpen(false)} className='nav_btn'>Cancel</Button>
           </div>
 
