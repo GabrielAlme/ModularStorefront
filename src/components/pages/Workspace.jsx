@@ -9,6 +9,7 @@ import Sidebar from '../Sidebar';
 import Button from '../Button';
 import Modal from '../Modal';
 
+import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
 import { useAuth } from "../../authorization";
 import { useNavigate } from "react-router-dom";
 
@@ -16,7 +17,8 @@ const Workspace = () => {
   const [favorites, setFavorites] = useState(loadFavorites);
   const [panels, setPanels] = useState({});
   const [layout, setLayout] = useState(null);
-  const [loaded, setLoaded] = useState(false)
+  const [loaded, setLoaded] = useState(false);
+  const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
@@ -54,6 +56,7 @@ async function loadWorkspace(userId) {
           const saved = store?.layout ?? {};
           setLayout(saved.layout ?? null);
           setPanels(saved.panels ?? {});
+          setPageHeight(store.height ?? DEFAULT_PAGE_HEIGHT);
           nextId.current = saved.nextId ?? 1;
           setLoaded(true);
         }).catch(console.error);
@@ -86,6 +89,18 @@ async function loadWorkspace(userId) {
       setError("Could not reach server");
     }
   }
+
+  const saveHeight = (height) => {
+    setPageHeight(height);
+    fetch(`/api/stores/me/height`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ height }),
+    }).catch(console.error);
+  };
 
   useEffect(() => {
     if (!loaded) return;
@@ -166,8 +181,10 @@ async function loadWorkspace(userId) {
 
         </Modal>
       </div>
-      <div className="mosaic-workspace">
-        <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+      <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
+        <div style={{ height: pageHeightToCss(pageHeight) }}>
+          <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+        </div>
       </div>
     </div>
   )

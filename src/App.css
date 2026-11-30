@@ -215,6 +215,7 @@ h1, h2, h3, p {
   display: grid;
   overflow-y: auto;
   grid-column: 2 / -1;
+  height: calc(100vh - 68px);
 }
 
 /* styling for dropdowns */
@@ -302,6 +303,30 @@ h1, h2, h3, p {
   border: none;
   background: none;
   font-size: 1.5rem;
+}
+
+/* styling for the page size settings */
+
+.input-style {
+  width: 10rem;
+  height: 1rem;
+  border-radius: 16px;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  font-family: Arial;
+  background-color: white;
+  margin: 1rem;
+}
+
+.form-style {
+  position: absolute;
+  z-index: 10;
+  border: 1px solid black;
+  border-radius: 12px;
+  background-color: #fffbf2;
+  list-style: none;
+  display: block;
+  margin-top: 15px;
 }
 
 /* styling for certain screen sizes (mobile, desktop, ect.*/
