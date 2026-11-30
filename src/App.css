@@ -215,6 +215,7 @@ h1, h2, h3, p {
   display: grid;
   overflow-y: auto;
   grid-column: 2 / -1;
+  height: calc(100vh - 68px);
 }
 
 /* styling for dropdowns */
