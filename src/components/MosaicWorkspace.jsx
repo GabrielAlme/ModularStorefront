@@ -7,7 +7,7 @@ const MosaicWorkspace = ({ panels, layout, onChange }) => {
 
 
   return (
-    <div>
+    <div style={{ height: "100%" }}>
       <Mosaic
         className="mosaic-theme"
         value={layout}

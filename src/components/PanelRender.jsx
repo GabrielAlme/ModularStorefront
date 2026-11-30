@@ -1,4 +1,5 @@
 import { PANELS } from "../panels/registry";
+import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from "./children/pageHeight/pageHeight";
 
 const PanelRender = ({ node, panels }) => {
     if (typeof node !== "object") {//checks if the passed object is a split or a componenet
@@ -11,9 +12,9 @@ const PanelRender = ({ node, panels }) => {
 
     const isRow = node.direction === "row";
     return ( //incoming css needs to be inline or it becomes significantly harder to understand
-        <div style={{display: "flex", flexDirection: isRow ? "row" : "column" }}>
+        <div style={{ display: "flex", flexDirection: isRow ? "row" : "column", width: "100%", height: "100%" }}>
             {node.children.map((child, i) => ( //maps the children
-                <div key={i} style={isRow ? { flex: `0 0 ${node.splitPercentages?.[i] ?? 100 / node.children.length}%`, minWidth: 0} : undefined}>
+                <div key={i} style={{ flex: `0 0 ${node.splitPercentages?.[i] ?? 100 / node.children.length}%`, minWidth: 0, minHeight: 0, overflow: "auto" }}>
                     <PanelRender node={child} panels={panels}/> {/* passes the child down the chain */}
                 </div>
             ))}

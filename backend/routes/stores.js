@@ -24,38 +24,12 @@ router.get('/', requireAuth, async (req, res) => {
     }
 });
 
-// GET /api/stores/:id
-// router.get('/:id', async (req, res) => {
-//     const id = Number(req.params.id);
-//     if (!Number.isInteger(id)) return res.status(400).json({ error: 'id must be a number' });
-
-//     const { rows } = await pool.query(
-//         'SELECT store_id, owner_id, slug, description, created_at FROM stores WHERE store_id = $1',
-//         [id]
-//     );
-//     if (rows.length === 0) return res.status(404).json({ error: 'store not found' });
-//     res.json(rows[0]);
-// });
-
-// POST /api/stores   body: { owner_id, slug, description? }
-// router.post('/', async (req, res) => {
-//     const { owner_id, slug } = req.body;
-//     if (!Number.isInteger(owner_id) || !slug) {
-//         return res.status(400).json({ error: 'owner_id (number) and slug are required' });
-//     }
-
-//     const { rows } = await pool.query(
-//         'INSERT INTO stores (owner_id, slug ) VALUES ($1, $2, $3) RETURNING *',
-//         [owner_id, slug ?? null]
-//     );
-//     res.status(201).json(rows[0]);
-// });
 
 //gets the layout from the store table
 router.get("/me", requireAuth, async (req, res) => {
     try {
         const { rows } = await pool.query(
-            `SELECT s.store_id, s.slug, s.layout FROM users u
+            `SELECT s.store_id, s.slug, s.layout, s.height FROM users u
              JOIN stores s ON s.owner_id = u.user_id AND s.store_id = u.active_store
              WHERE u.user_id = $1`,
             [req.user.id]
@@ -89,15 +63,33 @@ router.put("/me/layout", requireAuth, async (req, res) => {
     }
 });
 
+//route for updating the page height
+router.patch("/me/height", requireAuth, async (req, res) => {
+    try {
+        const { rowCount } = await pool.query(
+            "UPDATE stores SET height = $1 WHERE owner_id = $2 AND store_id = (SELECT active_store FROM users WHERE user_id = $2)",
+            [JSON.stringify(req.body.height), req.user.id]
+        );
+
+        if (rowCount === 0) {
+            return res.status(404).json({ error: "Store not found" });
+        }
+
+        res.sendStatus(204);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Failed to save height" });
+    }
+});
+
 
 //gets the store from the stores table
 router.get("/:slug", async (req, res) => {
     try {
         const { rows } = await pool.query(
-            "SELECT store_id, slug, layout FROM stores WHERE slug = $1",
+            "SELECT store_id, slug, layout, height FROM stores WHERE slug = $1",
             [req.params.slug.toLowerCase()]
         );
-
         if (rows.length === 0) {
             return res.status(404).json({ error: "Store not found" });
         }
