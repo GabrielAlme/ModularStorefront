@@ -6,7 +6,7 @@ const Modal = ({ isOpen, onClose, closeOnClickOut = true, children }) => {
     return createPortal(
         <div className="modal-backdrop" onClick={closeOnClickOut ? onClose : undefined}>
             {!closeOnClickOut && (
-                <button className="close-button" onClick={onClose}>✕</button>
+                <button className="close-btn" onClick={onClose}>✕</button>
             )}
             <div className="modal" onClick={(e) => e.stopPropagation()}>
                 {children}

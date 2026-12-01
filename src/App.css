@@ -339,7 +339,7 @@ h1, h2, h3, p {
   border: 1px black;
 }
 
-.close-button {
+.close-btn {
   position: fixed;
   top: 20px;
   right: 20px;
