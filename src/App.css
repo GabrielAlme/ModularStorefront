@@ -215,7 +215,7 @@ h1, h2, h3, p {
   display: grid;
   overflow-y: auto;
   grid-column: 2 / -1;
-  height: calc(100vh - 68px);
+  height: calc(100vh - 92px);
 }
 
 /* styling for dropdowns */
@@ -328,6 +328,39 @@ h1, h2, h3, p {
   display: block;
   margin-top: 15px;
 }
+
+/* styling for the site preview */
+.site-preview {
+  position: relative;
+  width: 95vw;
+  height: 95vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px black;
+}
+
+.close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  border: none;
+  background: none;
+  border-radius: 4px;
+  font-size: 60px;
+  cursor: pointer;
+}
+
+.site-preview-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.site-preview-wrapper > div {
+  zoom: 0.9;
+}
+
 
 /* styling for certain screen sizes (mobile, desktop, ect.*/
 

@@ -18,7 +18,7 @@ const PanelRender = ({ node, panels }) => {
                     <PanelRender node={child} panels={panels}/> {/* passes the child down the chain */}
                 </div>
             ))}
-        </div>
+        </div>      
     );
 }
 
