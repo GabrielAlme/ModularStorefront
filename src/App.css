@@ -659,3 +659,7 @@ body,
   transform: translateY(-2px);
   border-color: var(--modal-accent);
 }
+
+.mosaic-window.panel-locked .mosaic-window-toolbar {
+  cursor: default;
+}
