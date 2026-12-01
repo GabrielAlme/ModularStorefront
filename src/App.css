@@ -429,9 +429,12 @@ body,
 /* Two-column settings modal layout */
 .settings-overlay {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 92px;
+  right: 0;
+  bottom: 0;
+  left: 160px;
+  width: calc(100vw - 160px);
+  height: calc(100vh - 92px);
   background-color: var(--modal-overlay-bg);
   backdrop-filter: blur(4px);
   display: flex;
