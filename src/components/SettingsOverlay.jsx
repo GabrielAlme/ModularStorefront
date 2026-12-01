@@ -260,13 +260,13 @@ const SettingsOverlay = ({
   children,
 }) => {
   // Tracks which tab is currently selected inside the modal
-  const [activeTab, setActiveTab] = useState(defaultTab || (tabs && tabs.id) || '');
+  const [activeTab, setActiveTab] = useState(defaultTab || (tabs && tabs[0].id) || '');
 
   // Hide modal completely when closed
   if (!isOpen) return null;
 
   // Finds the matching tab entry and its component from the registry
-  const currentTab = tabs.find((tab) => tab.id === activeTab) || tabs;
+  const currentTab = tabs.find((tab) => tab.id === activeTab) || tabs[0];
   const ActiveComponent = currentTab ? currentTab.component : null;
 
     // Teleport modal to the end of .mosaic-workspace (or body) so it always sits above ANY panel
