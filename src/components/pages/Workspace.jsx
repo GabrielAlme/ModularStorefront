@@ -8,6 +8,8 @@ import SearchBar from '../SearchBar';
 import Sidebar from '../Sidebar';
 import Button from '../Button';
 import PageHeight from '../children/pageHeight/PageHeightSetting';
+import SitePreview from '../children/SitePreview';
+import Modal from '../Modal';
 
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
 import { useAuth } from "../../authorization";
@@ -18,6 +20,7 @@ const Workspace = () => {
   const [panels, setPanels] = useState({});
   const [layout, setLayout] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
   const {token, logout} = useAuth();
   const navigate = useNavigate();
@@ -146,6 +149,7 @@ async function loadWorkspace(userId) {
           <DropdownList registry={favoritePanels} onSelect={addPanel} emptyMessage="Add panels to favorites using the star in the search menu"/>
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
+        <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
         <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
         <Dropdown title="Page Height">
           <PageHeight value={pageHeight} onChange={saveHeight} />
@@ -157,8 +161,16 @@ async function loadWorkspace(userId) {
           <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
+
+
+    {/* Section to put modals */}
+    <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
+      <SitePreview layout={layout} panels={panels} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
+    </Modal>
     </div>
   )
 }
+
+
 
 export default Workspace

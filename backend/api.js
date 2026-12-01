@@ -3,6 +3,7 @@ import pool from './db.js';
 import storesRouter from './routes/stores.js';
 import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
+import usersRouter from './routes/users.js';
 import { createUser, loginUser, getUserStores } from './userQueries.js';
 import jwt from 'jsonwebtoken'
 
@@ -20,6 +21,7 @@ api.get('/health', async (req, res) => {
 api.use('/stores', storesRouter);
 api.use('/products', productsRouter);
 api.use('/layouts', layoutsRouter);
+api.use('/users', layoutsRouter);
 
 //Post method for the signup page
 api.post("/signup", async (req, res) => {
