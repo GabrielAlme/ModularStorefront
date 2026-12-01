@@ -16,7 +16,8 @@ import { useAuth } from "../../authorization";
 import { useNavigate } from "react-router-dom";
 
 const Workspace = () => {
-  const [favorites, setFavorites] = useState(loadFavorites);
+  const [favorites, setFavorites] = useState([]);
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false)
   const [panels, setPanels] = useState({});
   const [layout, setLayout] = useState(null);
   const [loaded, setLoaded] = useState(false);
@@ -108,18 +109,34 @@ async function loadWorkspace(userId) {
 
 
 //functions for loading, updating, and saving favorites
-  function loadFavorites() {
-    const saved = JSON.parse(localStorage.getItem("favorites")) ?? [];
-    return saved;
-  }
+
+  useEffect(() => {
+    fetch("/api/users/me/favorites", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Favorites request failed ${res.status}`);
+          return res.json();
+      })
+      .then((saved) => {
+        setFavorites(saved);
+        setFavoritesLoaded(true);
+      }).catch(console.error);
+  }, [token]);
+
+  useEffect(() => {
+    if (!favoritesLoaded) return;
+    const timer = setTimeout(() => {
+    fetch("/api/users/me/favorites", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ favorites }),
+    }).catch(console.error);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [favorites, favoritesLoaded, token]);
 
   function changeName(){
 
   }
-
-  useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
 
   const favoritePanels = useMemo(
     () => Object.fromEntries(

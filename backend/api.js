@@ -21,7 +21,7 @@ api.get('/health', async (req, res) => {
 api.use('/stores', storesRouter);
 api.use('/products', productsRouter);
 api.use('/layouts', layoutsRouter);
-api.use('/users', layoutsRouter);
+api.use('/users', usersRouter);
 
 //Post method for the signup page
 api.post("/signup", async (req, res) => {
