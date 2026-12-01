@@ -663,3 +663,10 @@ body,
 .mosaic-window.panel-locked .mosaic-window-toolbar {
   cursor: default;
 }
+
+/* Keep panel titles and body text dark so dark workspace themes don't turn panel text white */
+.mosaic-window,
+.mosaic-window-title,
+.mosaic-window-body {
+  color: #111111;
+}
