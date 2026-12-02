@@ -82,6 +82,27 @@ router.patch("/me/height", requireAuth, async (req, res) => {
     }
 });
 
+router.patch("/me/name", requireAuth, async (req, res) => {
+    try {
+        const name = (req.body.name || "").trim();
+        if(!name || name.length > 100) {
+            return res.status(400).json({ error: "Invalid Store Name" });
+        }
+
+        const {rows} = await pool.query(
+            'UPDATE stores SET store_name = $1 WHERE owner_id = $2 AND store_id = (SELECT active_store FROM users WHERE user_id = $2) RETURNING store_id, store_name',
+            [name, req.user.id]
+        );
+        if(rows.length === 0) {
+            return res.status(404).json({ error: "Store not found" });
+        }
+        res.json(rows[0]);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to rename store"});
+    }
+});
+
 
 //gets the store from the stores table
 router.get("/:slug", async (req, res) => {

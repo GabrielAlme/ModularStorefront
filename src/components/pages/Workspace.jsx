@@ -72,24 +72,37 @@ async function loadWorkspace(userId) {
       body: JSON.stringify({ layout: newLayout }),
     }).catch(console.error)
   };
-//function for changing the name of the currently loaded store
-  async function changeName(name) {
-    try { 
-      fetch("/api/changeName", {
-        method: "POST",
-        headers: { "Content_Type": "application/json" },
-        body: JSON.stringify(name)
-      });
-      if(!response.ok) {
-        setError(data.error);
-        return;
-      }
-      alert("Successfully renamed store!");
-    } catch(error) {
-      setError("Could not reach server");
-    }
-  }
 
+//Function for renaming the currently loaded store
+async function changeName(name) {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    setError("Name can't be empty");
+    return;
+  }
+  try {
+    const response = await fetch(`/api/stores/me/name`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ name:trimmed }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      setError(data.error);
+      return;
+    }
+    setError("")
+    setIsOpen(false)
+    alert("Successfully renamed store!");
+  } catch (error) {
+    console.error("changeName failed: ", error)
+    setError("Could not reach server");
+  }
+}
   const saveHeight = (height) => {
     setPageHeight(height);
     fetch(`/api/stores/me/height`, {
@@ -164,21 +177,22 @@ async function loadWorkspace(userId) {
           <DropdownList registry={favoritePanels} onSelect={addPanel} emptyMessage="Add panels to favorites using the star in the search menu"/>
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
-        <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
+        <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
         <Button onClick={() => setIsOpen(true)} className='nav_btn'>Rename</Button>
+
         <Modal isOpen={isOpen} onClose={() =>setIsOpen(false)}>
           <h2>Rename your project:</h2>
           <input
             type="text"
             value={newName}
-            onChange={(e) => setNewName(e.target.value())}
+            onChange={(e) => setNewName(e.target.value)}
+            required
           />
           <div>
-            <Button onClick={changeName(newName)} className='nav_btn'>Save</Button>
+            <Button onClick={() => changeName(newName)} className='nav_btn'>Save</Button>
             <Button onClick={() => setIsOpen(false)} className='nav_btn'>Cancel</Button>
           </div>
-
-
+          {error && <p style={{ color: "red" }}>{error}</p>}
         </Modal>
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>

@@ -108,17 +108,20 @@ const findUser = async (id) => {
     }
 };
 
-const renameStore = async (currID, newStore) => {
-    try {
-        const [ rows ] = await pool.query(
-            "UPDATE store SET store_name= $1 WHERE store_id = $2",
-            [newStore, currID]
-        );
-        return rows[0] || null;
-    } catch (error) {
-        console.error(error);
-        throw new Error("Internal Sever Error");
-    }
-}
+const renameStore = async (storeId, ownerId, newName) => {
+  try {
+    const { rows } = await pool.query(
+      `UPDATE stores
+       SET store_name = $1
+       WHERE store_id = $2 AND owner_id = $3
+       RETURNING store_id, store_name`,
+      [newName, storeId, ownerId]
+    );
+    return rows[0] || null;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Internal Server Error");
+  }
+};
 
 export { getUsers, getUserStores, createUser, findUser, loginUser, renameStore };
