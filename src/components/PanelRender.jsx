@@ -7,7 +7,7 @@ const PanelRender = ({ node, panels, panelData }) => {
         if (!entry) return null;
         const Component = entry.component;
         console.log("leaf", node, panels?.[node], entry);
-        return <Component />; //gets the component from the registry and retruns the component up the chain
+        return <Component data={panelData?.[node]}/>; //gets the component from the registry and retruns the component up the chain
     }
 
     const isRow = node.direction === "row";
