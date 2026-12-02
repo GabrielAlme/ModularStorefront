@@ -1,13 +1,13 @@
 import { PANELS } from "../panels/registry";
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from "./children/pageHeight/pageHeight";
 
-const PanelRender = ({ node, panels }) => {
+const PanelRender = ({ node, panels, panelData }) => {
     if (typeof node !== "object") {//checks if the passed object is a split or a componenet
         const entry = PANELS[panels[node]?.type];
         if (!entry) return null;
         const Component = entry.component;
         console.log("leaf", node, panels?.[node], entry);
-        return <Component />; //gets the component from the registry and retruns the component up the chain
+        return <Component data={panelData?.[node]}/>; //gets the component from the registry and retruns the component up the chain
     }
 
     const isRow = node.direction === "row";
@@ -15,7 +15,7 @@ const PanelRender = ({ node, panels }) => {
         <div style={{ display: "flex", flexDirection: isRow ? "row" : "column", width: "100%", height: "100%" }}>
             {node.children.map((child, i) => ( //maps the children
                 <div key={i} style={{ flex: `0 0 ${node.splitPercentages?.[i] ?? 100 / node.children.length}%`, minWidth: 0, minHeight: 0, overflow: "auto" }}>
-                    <PanelRender node={child} panels={panels}/> {/* passes the child down the chain */}
+                    <PanelRender node={child} panels={panels} panelData={panelData}/> {/* passes the child down the chain */}
                 </div>
             ))}
         </div>      

@@ -1,7 +1,7 @@
 import PanelRender from"../PanelRender";
 import { pageHeightToCss } from "./pageHeight/pageHeight";
 
-const SitePreview = ({ layout, panels, pageHeight }) => {
+const SitePreview = ({ layout, panels, panelData, pageHeight }) => {
     return (
         <div className="site-preview-wrapper">
             <div className="site-preview">
@@ -9,7 +9,7 @@ const SitePreview = ({ layout, panels, pageHeight }) => {
                     <p>Add a window to see a preview</p>
                 ) : (
                     <div style={{ height: pageHeightToCss(pageHeight) }}>
-                        <PanelRender node={layout} panels={panels}/>
+                        <PanelRender node={layout} panels={panels} panelData={panelData}/>
                     </div>
                 )}
             </div>

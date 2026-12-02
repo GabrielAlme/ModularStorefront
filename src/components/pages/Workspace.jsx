@@ -19,6 +19,7 @@ const Workspace = () => {
   const [favorites, setFavorites] = useState([]);
   const [favoritesLoaded, setFavoritesLoaded] = useState(false)
   const [panels, setPanels] = useState({});
+  const [panelData, setPanelData] = useState({});
   const [layout, setLayout] = useState(null);
   const [loaded, setLoaded] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
@@ -40,6 +41,10 @@ async function loadWorkspace(userId) {
     const saved = data.layout ?? {};
     return { panels: saved.panels ?? {}, nextId: saved.nextId ?? 1, layout: saved.layout ?? null} //checks local storage for the stored layout of panels, if there is no layout stored it upates it to the values on the right
   };
+
+  const updatePanelData = (id, data) => {
+    setPanelData(prev => ({ ...prev, [id]: data }));
+  };
   
   useEffect (() => {
         fetch("/api/stores/me", {
@@ -60,21 +65,29 @@ async function loadWorkspace(userId) {
           const saved = store?.layout ?? {};
           setLayout(saved.layout ?? null);
           setPanels(saved.panels ?? {});
+          setPanelData(store.panelData ?? {});
           setPageHeight(store.height ?? DEFAULT_PAGE_HEIGHT);
           nextId.current = saved.nextId ?? 1;
           setLoaded(true);
         }).catch(console.error);
   }, [token]);
 
-  async function saveWorkspace(newLayout) {
-    fetch("/api/stores/me/layout", {
+  const saveWorkspace = () => {
+  const panelRows = Object.fromEntries(
+    Object.entries(panels).map(([id, { type }]) => [id, { type, data: panelData[id] ?? {} }])
+  );
+
+  fetch("/api/stores/me", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ layout: newLayout }),
-    }).catch(console.error)
+      body: JSON.stringify({
+        layout: { layout, panels, nextId: nextId.current },
+        panels: panelRows,
+      }),
+    }).catch(console.error);
   };
 
 //Function for renaming the currently loaded store
@@ -132,12 +145,13 @@ async function changeName(name) {
     setLayout(prev => prev ? {type: "split", direction: "column", children: [id, prev]} : id); //places the new panel on top of the others
   };
 
-  const handleLayoutChange = (newLayout) => { //mosaic passes its new layout when onChange is called
+  const handleLayoutChange = (newLayout) => {
     setLayout(newLayout);
-    const ids = getLeaves(newLayout); //gets the ids from the layout of the current panels
-    setPanels(prev => Object.fromEntries( //uses the previous panels object to create an array of pairs [id, panel]
-      Object.entries(prev).filter(([id]) => ids.includes(Number(id))) //finds the ids that are still on the page and builds a new object containing the current panels removing the panel that was closed
-    ));
+    const leaves = newLayout ? getLeaves(newLayout) : [];
+    const keepLeaves = (map) =>
+      Object.fromEntries(Object.entries(map).filter(([id]) => leaves.includes(Number(id))));
+    setPanels(prev => keepLeaves(prev));
+    setPanelData(prev => keepLeaves(prev));
   };
 
 
@@ -218,14 +232,14 @@ async function changeName(name) {
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
-          <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+          <MosaicWorkspace panels={panels} panelData={panelData} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
 
 
     {/* Section to put modals */}
     <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
-      <SitePreview layout={layout} panels={panels} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
+      <SitePreview layout={layout} panels={panels} panelData={panelData} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
     </Modal>
     </div>
   )
