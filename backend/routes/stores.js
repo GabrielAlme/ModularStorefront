@@ -122,15 +122,13 @@ router.patch("/me/height", requireAuth, async (req, res) => {
 });
 
 router.patch("/me/name", requireAuth, async (req, res) => {
-    try {
-        const name = (req.body.slug || "").trim();
-        if(validateSlug(name) === "That name isn't allowed") {
-            return res.status(400).json({ error: "Invalid Store Name" });
-        }
+    const { slug, error } = validateSlug(req.body.slug);
+    if (error) return res.status(400).json({ error });
 
+    try {
         const {rows} = await pool.query(
             'UPDATE stores SET slug = $1 WHERE owner_id = $2 AND store_id = (SELECT active_store FROM users WHERE user_id = $2) RETURNING store_id, slug',
-            [name, req.user.id]
+            [slug, req.user.id]
         );
         if(rows.length === 0) {
             return res.status(404).json({ error: "Store not found" });
