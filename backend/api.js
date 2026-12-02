@@ -4,7 +4,8 @@ import storesRouter from './routes/stores.js';
 import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
 import usersRouter from './routes/users.js';
-import { createUser, loginUser, getUserStores } from './userQueries.js';
+import { requireAuth } from './middleware/requireAuth.js';
+import { createUser, loginUser, getUserStores } from './routes/userQueries.js';
 import jwt from 'jsonwebtoken'
 
 const api = Router();
@@ -84,6 +85,7 @@ api.post("/projects", async (req, res) => {
         res.status(500).json({ error: "Something went wrong" });
     }
 });
+
 // Any /api path that doesn't exist returns JSON instead of the React page
 api.use((req, res) => res.status(404).json({ error: 'not found' }));
 

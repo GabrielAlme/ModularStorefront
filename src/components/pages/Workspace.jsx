@@ -27,6 +27,10 @@ const Workspace = () => {
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
+  const [isOpen, setIsOpen] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [error, setError] = useState("");
+  
 
 
 // functions and use states related to loading the workspace panels
@@ -86,6 +90,36 @@ async function loadWorkspace(userId) {
     }).catch(console.error);
   };
 
+//Function for renaming the currently loaded store
+async function changeName(name) {
+  const trimmed = name.trim();
+  if (!trimmed) {
+    setError("Name can't be empty");
+    return;
+  }
+  try {
+    const response = await fetch(`/api/stores/me/name`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ slug:trimmed }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      setError(data.error);
+      return;
+    }
+    setError("")
+    setIsOpen(false)
+    alert("Successfully renamed store!");
+  } catch (error) {
+    console.error("changeName failed: ", error)
+    setError("Could not reach server");
+  }
+}
   const saveHeight = (height) => {
     setPageHeight(height);
     fetch(`/api/stores/me/height`, {
@@ -148,10 +182,6 @@ async function loadWorkspace(userId) {
     return () => clearTimeout(timer);
   }, [favorites, favoritesLoaded, token]);
 
-  function changeName(){
-
-  }
-
   const favoritePanels = useMemo(
     () => Object.fromEntries(
       favorites.filter(key => PANELS[key]).map(key => [key, PANELS[key]])
@@ -170,6 +200,7 @@ async function loadWorkspace(userId) {
     };
 
 
+
   if (!loaded) return <div> loading... </div>; // runs while the workspace is loading from the database
 
   return (
@@ -181,11 +212,23 @@ async function loadWorkspace(userId) {
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
-        <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
-        <Dropdown title="Page Height">
-          <PageHeight value={pageHeight} onChange={saveHeight} />
-        </Dropdown>
-        <Button onClick={changeName} className='nav_btn'>Rename</Button>
+        <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
+        <Button onClick={() => setIsOpen(true)} className='nav_btn'>Rename</Button>
+
+        <Modal isOpen={isOpen} onClose={() =>setIsOpen(false)}>
+          <h2>Rename your project:</h2>
+          <input
+            type="text"
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            required
+          />
+          <div>
+            <Button onClick={() => changeName(newName)} className='nav_btn'>Save</Button>
+            <Button onClick={() => setIsOpen(false)} className='nav_btn'>Cancel</Button>
+          </div>
+          {error && <p style={{ color: "red" }}>{error}</p>}
+        </Modal>
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
