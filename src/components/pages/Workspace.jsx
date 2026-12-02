@@ -9,6 +9,7 @@ import Sidebar from '../Sidebar';
 import Button from '../Button';
 import PageHeight from '../children/pageHeight/PageHeightSetting';
 import SitePreview from '../children/SitePreview';
+import SiteRename from '../SiteRename';
 import Modal from '../Modal';
 
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
@@ -30,6 +31,7 @@ const Workspace = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [error, setError] = useState("");
+  const [naming, setNaming] = useState(false);
   
 
 
@@ -90,36 +92,6 @@ async function loadWorkspace(userId) {
     }).catch(console.error);
   };
 
-//Function for renaming the currently loaded store
-async function changeName(name) {
-  const trimmed = name.trim();
-  if (!trimmed) {
-    setError("Name can't be empty");
-    return;
-  }
-  try {
-    const response = await fetch(`/api/stores/me/name`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ slug:trimmed }),
-    });
-    const data = await response.json();
-
-    if (!response.ok) {
-      setError(data.error);
-      return;
-    }
-    setError("")
-    setIsOpen(false)
-    alert("Successfully renamed store!");
-  } catch (error) {
-    console.error("changeName failed: ", error)
-    setError("Could not reach server");
-  }
-}
   const saveHeight = (height) => {
     setPageHeight(height);
     fetch(`/api/stores/me/height`, {
@@ -213,22 +185,9 @@ async function changeName(name) {
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
         <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
-        <Button onClick={() => setIsOpen(true)} className='nav_btn'>Rename</Button>
-
-        <Modal isOpen={isOpen} onClose={() =>setIsOpen(false)}>
-          <h2>Rename your project:</h2>
-          <input
-            type="text"
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            required
-          />
-          <div>
-            <Button onClick={() => changeName(newName)} className='nav_btn'>Save</Button>
-            <Button onClick={() => setIsOpen(false)} className='nav_btn'>Cancel</Button>
-          </div>
-          {error && <p style={{ color: "red" }}>{error}</p>}
-        </Modal>
+        <Button onClick={() => setNaming(true)} className='nav_btn'>Rename</Button>
+        {naming && <SiteRename onClose={() => setNaming(false)}/>}
+        
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
