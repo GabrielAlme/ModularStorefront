@@ -730,4 +730,8 @@ body,
 
 textarea.text-area-panel {
   resize: none;
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--gap));
+  height: calc(100% - 2 * var(--gap));
 }

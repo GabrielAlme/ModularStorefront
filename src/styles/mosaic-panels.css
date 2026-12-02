@@ -24,6 +24,7 @@
 .mosaic-theme .mosaic-window-body {
     background: var(--panel);
     padding: var(--gap);
+    box-sizing: border-box;
 }
 
 /* mosaic resizing bar */
