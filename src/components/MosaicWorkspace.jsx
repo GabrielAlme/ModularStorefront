@@ -1,10 +1,14 @@
 import { Mosaic, MosaicWindow, RemoveButton } from 'react-mosaic-component';
 import { PANELS } from '../panels/registry';
+import { useAuth } from '../authorization.jsx';
+import { PanelLockButton, usePanelLocks } from './LockPanels';
 import 'react-mosaic-component/react-mosaic-component.css';
 import '../styles/mosaic-panels.css';
 
 const MosaicWorkspace = ({ panels, layout, onChange }) => {
-
+  // Tie locked panels to the currently logged-in user
+  const { user } = useAuth();
+  const { isPanelLocked, togglePanelLock } = usePanelLocks(user);
 
   return (
     <div style={{ height: "100%" }}>
@@ -13,18 +17,37 @@ const MosaicWorkspace = ({ panels, layout, onChange }) => {
         value={layout}
         onChange={onChange}
         zeroStateView={<h1>Add a panel from the dropdown menu</h1>}
-        renderTile={(id, path) => {//moves through the tree and creates a mosaic window for each of the leaves it hits
-            const { title, component: Component } = PANELS[panels[id].type];//uses the type of the panel to get the component for building the panel
-            return (
-            <MosaicWindow path={path} title={title} toolbarControls={[<RemoveButton key="remove"/>]}>
-                <Component/>
+        renderTile={(id, path) => {
+          // Moves through the tree and creates a mosaic window for each leaf it hits
+          const { title, component: Component } = PANELS[panels[id].type];
+          const locked = isPanelLocked(id);
+
+          // Expanded MosaicWindow props to add the top-left lock toggle and disable dragging/closing when locked
+          return (
+            <MosaicWindow
+              path={path}
+              draggable={!locked}
+              className={locked ? 'panel-locked' : ''}
+              title={
+                <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                  <PanelLockButton
+                    isLocked={locked}
+                    onToggle={() => togglePanelLock(id)}
+                  />
+                  <span>{title}</span>
+                </span>
+              }
+              toolbarControls={locked ? [] : [<RemoveButton key="remove" />]}
+            >
+              <Component />
             </MosaicWindow>
-            );
+          );
         }}
       />
-    </div>  
-  )
-}
+    </div>
+  );
+};
 
-export default MosaicWorkspace
+export default MosaicWorkspace;
+
 

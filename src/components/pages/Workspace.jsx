@@ -7,6 +7,8 @@ import DropdownList from '../children/DropdownList';
 import SearchBar from '../SearchBar';
 import Sidebar from '../Sidebar';
 import Button from '../Button';
+import PageHeight from '../children/pageHeight/PageHeightSetting';
+import SitePreview from '../children/SitePreview';
 import Modal from '../Modal';
 
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
@@ -14,10 +16,12 @@ import { useAuth } from "../../authorization";
 import { useNavigate } from "react-router-dom";
 
 const Workspace = () => {
-  const [favorites, setFavorites] = useState(loadFavorites);
+  const [favorites, setFavorites] = useState([]);
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false)
   const [panels, setPanels] = useState({});
   const [layout, setLayout] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
   const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
   const {token, logout} = useAuth();
   const navigate = useNavigate();
@@ -139,14 +143,34 @@ async function changeName(name) {
 
 
 //functions for loading, updating, and saving favorites
-  function loadFavorites() {
-    const saved = JSON.parse(localStorage.getItem("favorites")) ?? [];
-    return saved;
-  }
 
   useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
+    fetch("/api/users/me/favorites", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Favorites request failed ${res.status}`);
+          return res.json();
+      })
+      .then((saved) => {
+        setFavorites(saved);
+        setFavoritesLoaded(true);
+      }).catch(console.error);
+  }, [token]);
+
+  useEffect(() => {
+    if (!favoritesLoaded) return;
+    const timer = setTimeout(() => {
+    fetch("/api/users/me/favorites", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ favorites }),
+    }).catch(console.error);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [favorites, favoritesLoaded, token]);
+
+  function changeName(){
+
+  }
 
   const favoritePanels = useMemo(
     () => Object.fromEntries(
@@ -177,6 +201,7 @@ async function changeName(name) {
           <DropdownList registry={favoritePanels} onSelect={addPanel} emptyMessage="Add panels to favorites using the star in the search menu"/>
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
+        <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
         <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
         <Button onClick={() => setIsOpen(true)} className='nav_btn'>Rename</Button>
 
@@ -200,8 +225,16 @@ async function changeName(name) {
           <MosaicWorkspace panels={panels} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
+
+
+    {/* Section to put modals */}
+    <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
+      <SitePreview layout={layout} panels={panels} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
+    </Modal>
     </div>
   )
 }
+
+
 
 export default Workspace
