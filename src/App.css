@@ -706,3 +706,28 @@ body,
 .mosaic-window-body {
   color: #111111;
 }
+
+
+/* css for panels */
+
+/* text area panel */
+
+.text-area-panel {
+  white-space: pre-wrap;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.page-text-area {
+  white-space: pre-wrap;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+textarea.text-area-panel {
+  resize: none;
+}
