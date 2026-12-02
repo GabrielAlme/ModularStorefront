@@ -25,7 +25,7 @@ const Storefront = () => {
   console.log("site", site);
   return (
     <div style= {{ height: pageHeightToCss(store.height ?? DEFAULT_PAGE_HEIGHT) }}>
-      <PanelRender node={site.layout} panels={site.panels} />
+      <PanelRender node={site.layout} panels={site.panels} panelData={store.panelData}/>
     </div>
   );
 }
