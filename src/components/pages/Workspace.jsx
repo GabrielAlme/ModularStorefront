@@ -196,7 +196,7 @@ async function loadWorkspace(userId) {
 
     {/* Section to put modals */}
     <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
-      <SitePreview layout={layout} panels={panels} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
+      <SitePreview layout={layout} panels={panels} panelData={panelData} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
     </Modal>
     </div>
   )
