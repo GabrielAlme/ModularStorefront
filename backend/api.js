@@ -5,7 +5,7 @@ import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
 import usersRouter from './routes/users.js';
 import { requireAuth } from './middleware/requireAuth.js';
-import { createUser, loginUser, getUserStores, renameStore } from './routes/userQueries.js';
+import { createUser, loginUser, getUserStores } from './routes/userQueries.js';
 import jwt from 'jsonwebtoken'
 
 const api = Router();

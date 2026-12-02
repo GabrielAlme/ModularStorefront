@@ -91,7 +91,7 @@ async function changeName(name) {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ name:trimmed }),
+      body: JSON.stringify({ slug:trimmed }),
     });
     const data = await response.json();
 
@@ -167,10 +167,6 @@ async function changeName(name) {
     }, 300);
     return () => clearTimeout(timer);
   }, [favorites, favoritesLoaded, token]);
-
-  function changeName(){
-
-  }
 
   const favoritePanels = useMemo(
     () => Object.fromEntries(
