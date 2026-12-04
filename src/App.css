@@ -286,6 +286,8 @@ h1, h2, h3, p {
   display: block;
   padding: 0;
   width: 30rem;
+  max-height: 200px;
+  overflow-y: auto;
 }
 
 .search-list li {
@@ -731,6 +733,34 @@ body,
 }
 
 textarea.text-area-panel {
+  resize: none;
+  position: absolute;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--gap));
+  height: calc(100% - 2 * var(--gap));
+}
+
+/* header area panel */
+
+.header-area-panel {
+  white-space: pre-wrap;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 3rem;
+}
+
+.header-text-area {
+  white-space: pre-wrap;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  font-size: 3rem;
+}
+
+textarea.header-area-panel {
   resize: none;
   position: absolute;
   box-sizing: border-box;

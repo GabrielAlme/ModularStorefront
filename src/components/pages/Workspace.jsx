@@ -25,14 +25,10 @@ const Workspace = () => {
   const [loaded, setLoaded] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
+  const [naming, setNaming] = useState(false);
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
-  const [isOpen, setIsOpen] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [error, setError] = useState("");
-  const [naming, setNaming] = useState(false);
-  
 
 
 // functions and use states related to loading the workspace panels
@@ -154,6 +150,10 @@ async function loadWorkspace(userId) {
     return () => clearTimeout(timer);
   }, [favorites, favoritesLoaded, token]);
 
+  function changeName(){
+
+  }
+
   const favoritePanels = useMemo(
     () => Object.fromEntries(
       favorites.filter(key => PANELS[key]).map(key => [key, PANELS[key]])
@@ -172,7 +172,6 @@ async function loadWorkspace(userId) {
     };
 
 
-
   if (!loaded) return <div> loading... </div>; // runs while the workspace is loading from the database
 
   return (
@@ -184,9 +183,11 @@ async function loadWorkspace(userId) {
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
-        <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
+        <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
         <Button onClick={() => setNaming(true)} className='nav_btn'>Rename</Button>
-        {naming && <SiteRename onClose={() => setNaming(false)}/>}
+        <Dropdown title="Page Height">
+          <PageHeight value={pageHeight} onChange={saveHeight} />
+        </Dropdown>
         
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
@@ -200,6 +201,7 @@ async function loadWorkspace(userId) {
     <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
       <SitePreview layout={layout} panels={panels} panelData={panelData} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
     </Modal>
+    {naming && <SiteRename onClose={() => setNaming(false)}/>}
     </div>
   )
 }
