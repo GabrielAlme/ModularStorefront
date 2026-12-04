@@ -9,7 +9,6 @@ import Sidebar from '../Sidebar';
 import Button from '../Button';
 import PageHeight from '../children/pageHeight/PageHeightSetting';
 import SitePreview from '../children/SitePreview';
-import SiteRename from '../SiteRename';
 import Modal from '../Modal';
 
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
@@ -28,11 +27,6 @@ const Workspace = () => {
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
-  const [isOpen, setIsOpen] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [error, setError] = useState("");
-  const [naming, setNaming] = useState(false);
-  
 
 
 // functions and use states related to loading the workspace panels
@@ -154,6 +148,10 @@ async function loadWorkspace(userId) {
     return () => clearTimeout(timer);
   }, [favorites, favoritesLoaded, token]);
 
+  function changeName(){
+
+  }
+
   const favoritePanels = useMemo(
     () => Object.fromEntries(
       favorites.filter(key => PANELS[key]).map(key => [key, PANELS[key]])
@@ -172,7 +170,6 @@ async function loadWorkspace(userId) {
     };
 
 
-
   if (!loaded) return <div> loading... </div>; // runs while the workspace is loading from the database
 
   return (
@@ -184,10 +181,11 @@ async function loadWorkspace(userId) {
         </Dropdown>
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
-        <Button onClick={() => saveWorkspace({ layout, panels, nextId: nextId.current })} className='nav_btn'>Save Project</Button>
-        <Button onClick={() => setNaming(true)} className='nav_btn'>Rename</Button>
-        {naming && <SiteRename onClose={() => setNaming(false)}/>}
-        
+        <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
+        <Dropdown title="Page Height">
+          <PageHeight value={pageHeight} onChange={saveHeight} />
+        </Dropdown>
+        <Button onClick={changeName} className='nav_btn'>Rename</Button>
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
