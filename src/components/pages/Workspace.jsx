@@ -9,6 +9,7 @@ import Sidebar from '../Sidebar';
 import Button from '../Button';
 import PageHeight from '../children/pageHeight/PageHeightSetting';
 import SitePreview from '../children/SitePreview';
+import SiteRename from '../SiteRename';
 import Modal from '../Modal';
 
 import { DEFAULT_PAGE_HEIGHT, pageHeightToCss } from '../children/pageHeight/pageHeight'
@@ -24,6 +25,7 @@ const Workspace = () => {
   const [loaded, setLoaded] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
+  const [naming, setNaming] = useState(false);
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
@@ -182,10 +184,11 @@ async function loadWorkspace(userId) {
         <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
         <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
+        <Button onClick={() => setNaming(true)} className='nav_btn'>Rename</Button>
         <Dropdown title="Page Height">
           <PageHeight value={pageHeight} onChange={saveHeight} />
         </Dropdown>
-        <Button onClick={changeName} className='nav_btn'>Rename</Button>
+        
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
@@ -198,6 +201,7 @@ async function loadWorkspace(userId) {
     <Modal isOpen={showPreview} onClose={() => setShowPreview(false)} closeOnClickOut={false}>
       <SitePreview layout={layout} panels={panels} panelData={panelData} pageHeight={pageHeight} onClose={() => setShowPreview(true)}/>
     </Modal>
+    {naming && <SiteRename onClose={() => setNaming(false)}/>}
     </div>
   )
 }
