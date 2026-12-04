@@ -284,6 +284,8 @@ h1, h2, h3, p {
   display: block;
   padding: 0;
   width: 30rem;
+  max-height: 200px;
+  overflow-y: auto;
 }
 
 .search-list li {
