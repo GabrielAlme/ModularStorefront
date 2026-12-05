@@ -41,15 +41,22 @@ const DisplayPanel = ({ data, onChange, editable}) => {
                   </div>
                 </div>
             </div>
-        )
+        );
     }
 
 
   return (
-    <div>
-        
+    <div className="product-display">
+      <SearchBar registry={registry} onSelect={addProduct} />
+      <div className="product-grid">
+        {selected.map((p) => (
+          <ProductCard key={p.product_id} product={p}>
+            <button onClick={() => removeProduct(p.product_id)}>Remove</button>
+          </ProductCard>
+        ))}
+      </div>
     </div>
-  )
-}
+  );
+};
 
 export default DisplayPanel;
