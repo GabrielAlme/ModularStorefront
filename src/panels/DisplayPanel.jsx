@@ -22,7 +22,7 @@ const DisplayPanel = ({ data, onChange, editable}) => {
 
   const selected = useMemo(() => {
     const byId = Object.fromEntries(products.map((p) => [p.product_id, p]));
-    return productIds.map((id) => byId[id].filter(Boolean));
+    return productIds.map((id) => byId[id]).filter(Boolean);
   }, [products, idsKey]);
 
   const registry = useMemo(() => Object.fromEntries(
@@ -50,9 +50,9 @@ const DisplayPanel = ({ data, onChange, editable}) => {
       <SearchBar registry={registry} onSelect={addProduct} searchPrompt={"Search products..."}/>
       <div className="product-grid">
         {selected.map((p) => (
-          <ProductCard key={p.product_id} product={p}>
+          <Product key={p.product_id} product={p}>
             <button onClick={() => removeProduct(p.product_id)}>Remove</button>
-          </ProductCard>
+          </Product>
         ))}
       </div>
     </div>
