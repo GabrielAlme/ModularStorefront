@@ -35,7 +35,11 @@ const DisplayPanel = ({ data, onChange, editable}) => {
     if (!editable) {
         return (
             <div>
-                
+                <div className="product-display">
+                  <div className="product-grid">
+                    {selected.map((p) => <Product key={p.product_id} product={p} />)}
+                  </div>
+                </div>
             </div>
         )
     }
