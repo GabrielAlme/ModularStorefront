@@ -181,7 +181,7 @@ async function loadWorkspace(userId) {
         <Dropdown title="Favorites">
           <DropdownList registry={favoritePanels} onSelect={addPanel} emptyMessage="Add panels to favorites using the star in the search menu"/>
         </Dropdown>
-        <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton}/>
+        <SearchBar registry={PANELS} onSelect={addPanel} button={favoriteButton} searchPrompt={"Search panels..."}/>
         <Button onClick={() => setShowPreview(true)} className="nav_btn">Preview Site</Button>
         <Button onClick={saveWorkspace} className='nav_btn'>Save Project</Button>
         <Button onClick={() => setNaming(true)} className='nav_btn'>Rename</Button>

@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 
-const SearchBar = ({ registry, onSelect, button = () => null }) => {
+const SearchBar = ({ registry, onSelect, button = () => null, searchPrompt }) => {
     const [query, setQuery] = useState("");
     const [open, setOpen] = useState(false);
 
@@ -35,7 +35,7 @@ const SearchBar = ({ registry, onSelect, button = () => null }) => {
         value={query}
         onChange={e => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
-        placeholder="Search panels..."
+        placeholder={searchPrompt}
         className="search-input"
       />
       {/* TODO: create list of default panels that will be in results if no query is entered */}
