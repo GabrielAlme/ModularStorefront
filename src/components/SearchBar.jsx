@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 
-const SearchBar = ({ registry, onSelect, button = () => null }) => {
+const SearchBar = ({ registry, onSelect, button = () => null, searchPrompt }) => {
     const [query, setQuery] = useState("");
     const [open, setOpen] = useState(false);
 
@@ -24,7 +24,7 @@ const SearchBar = ({ registry, onSelect, button = () => null }) => {
 
     const results = useMemo(() => {
         const q = query.trim().toLowerCase(); //trims the users query of spaces and end lines at the start or end
-        if(!q) return [];//hands the searchbar a blank array if the query is empty
+        if(!q) return registryItems;//hands the searchbar a blank array if the query is empty
         return registryItems.filter(item => item.title.toLowerCase().includes(q)).slice(0, 8);// filters through the entries of registryItems to find what the user is looking for
     }, [query, registryItems]);
 
@@ -35,7 +35,7 @@ const SearchBar = ({ registry, onSelect, button = () => null }) => {
         value={query}
         onChange={e => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
-        placeholder="Search panels..."
+        placeholder={searchPrompt}
         className="search-input"
       />
       {/* TODO: create list of default panels that will be in results if no query is entered */}

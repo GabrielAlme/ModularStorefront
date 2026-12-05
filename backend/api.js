@@ -3,7 +3,9 @@ import pool from './db.js';
 import storesRouter from './routes/stores.js';
 import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
-import { createUser, loginUser, getUserStores } from './userQueries.js';
+import usersRouter from './routes/users.js';
+import { requireAuth } from './middleware/requireAuth.js';
+import { createUser, loginUser, getUserStores } from './routes/userQueries.js';
 import jwt from 'jsonwebtoken'
 
 const api = Router();
@@ -20,6 +22,7 @@ api.get('/health', async (req, res) => {
 api.use('/stores', storesRouter);
 api.use('/products', productsRouter);
 api.use('/layouts', layoutsRouter);
+api.use('/users', usersRouter);
 
 //Post method for the signup page
 api.post("/signup", async (req, res) => {
@@ -82,6 +85,7 @@ api.post("/projects", async (req, res) => {
         res.status(500).json({ error: "Something went wrong" });
     }
 });
+
 // Any /api path that doesn't exist returns JSON instead of the React page
 api.use((req, res) => res.status(404).json({ error: 'not found' }));
 

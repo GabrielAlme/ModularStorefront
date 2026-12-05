@@ -5,7 +5,7 @@ import { PanelLockButton, usePanelLocks } from './LockPanels';
 import 'react-mosaic-component/react-mosaic-component.css';
 import '../styles/mosaic-panels.css';
 
-const MosaicWorkspace = ({ panels, layout, onChange }) => {
+const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChange }) => {
   // Tie locked panels to the currently logged-in user
   const { user } = useAuth();
   const { isPanelLocked, togglePanelLock } = usePanelLocks(user);
@@ -17,6 +17,7 @@ const MosaicWorkspace = ({ panels, layout, onChange }) => {
         value={layout}
         onChange={onChange}
         zeroStateView={<h1>Add a panel from the dropdown menu</h1>}
+        resize={{ minimumPaneSizePercentage: 1 }}
         renderTile={(id, path) => {
           // Moves through the tree and creates a mosaic window for each leaf it hits
           const { title, component: Component } = PANELS[panels[id].type];
@@ -39,7 +40,7 @@ const MosaicWorkspace = ({ panels, layout, onChange }) => {
               }
               toolbarControls={locked ? [] : [<RemoveButton key="remove" />]}
             >
-              <Component />
+              <Component data={panelData[id]} onChange={(data) => onPanelDataChange(id, data)} editable/>
             </MosaicWindow>
           );
         }}

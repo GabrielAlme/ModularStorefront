@@ -1,4 +1,4 @@
-import pool from './db.js'
+import pool from '../db.js'
 import bcrypt from "bcrypt";
 
 //Salt for bcrypt, number of encryption rounds
@@ -107,5 +107,21 @@ const findUser = async (id) => {
         throw new Error("Internal Server Error");
     }
 };
+//Old rename store route, not needed I believe but will make sure
+    // const renameStore = async (storeId, ownerId, newName) => {
+    // try {
+    //     const { rows } = await pool.query(
+    //     `UPDATE stores
+    //     SET store_name = $1
+    //     WHERE store_id = $2 AND owner_id = $3
+    //     RETURNING store_id, store_name`,
+    //     [newName, storeId, ownerId]
+    //     );
+    //     return rows[0] || null;
+    // } catch (error) {
+    //     console.error(error);
+    //     throw new Error("Internal Server Error");
+    // }
+    // };
 
 export { getUsers, getUserStores, createUser, findUser, loginUser };
