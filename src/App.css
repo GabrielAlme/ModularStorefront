@@ -765,3 +765,19 @@ textarea.header-area-panel {
   width: calc(100% - 2 * var(--gap));
   height: calc(100% - 2 * var(--gap));
 }
+
+/* display panel */
+
+.product img {
+  width: 100%;
+  min-height: 0;
+  max-width: 15rem;
+  object-fit: contain;
+  padding-right: 2rem;
+}
+
+.product-grid {
+  display: flex;
+  flex-direction: row;
+  padding-top: 2rem;
+}
