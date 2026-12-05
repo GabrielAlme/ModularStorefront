@@ -14,7 +14,7 @@ const PanelRender = ({ node, panels, panelData }) => {
     return ( //incoming css needs to be inline or it becomes significantly harder to understand
         <div style={{ display: "flex", flexDirection: isRow ? "row" : "column", width: "100%", height: "100%" }}>
             {node.children.map((child, i) => ( //maps the children
-                <div key={i} style={{ flex: `0 0 ${node.splitPercentages?.[i] ?? 100 / node.children.length}%`, minWidth: 0, minHeight: 0, overflow: "auto" }}>
+                <div key={i} style={{ position: "relative", flex: `0 0 ${node.splitPercentages?.[i] ?? 100 / node.children.length}%`, minWidth: 0, minHeight: 0, overflow: "auto" }}>
                     <PanelRender node={child} panels={panels} panelData={panelData}/> {/* passes the child down the chain */}
                 </div>
             ))}
