@@ -10,19 +10,19 @@ import {
 } from './themes';
 
 // Tab 1: Controls for built-in themes, solid colors, and custom image URLs
-export const CustomBackgroundContent = () => {
-  // Local state for the solid color picker and image URL text input
-  const [customBgColor, setCustomBgColor] = useState('#F2EBDD');
+export const CustomBackgroundContent = ({
+  themes = Object.values(BACKGROUND_THEMES),
+  defaultColor = '#F2EBDD',
+}) => {
+  const [customBgColor, setCustomBgColor] = useState(defaultColor);
   const [customImageUrl, setCustomImageUrl] = useState('');
 
-  // Updates the workspace color immediately as the user picks a color
   const handleCustomColorChange = (e) => {
     const newHexValue = e.target.value;
     setCustomBgColor(newHexValue);
     applyCustomColor(newHexValue);
   };
 
-  // Applies a direct HTTPS image URL to the workspace backdrop
   const handleCustomImageSubmit = (e) => {
     e.preventDefault();
     if (!customImageUrl.trim()) return;
@@ -33,14 +33,14 @@ export const CustomBackgroundContent = () => {
     <div>
       <h3 className="settings-viewport-header">Custom Background</h3>
 
-      {/* Built-in theme preset buttons */}
+      {/* Built-in theme preset buttons passed via themes prop */}
       <div className="setting-group-card">
         <span className="setting-title">Basic Themes</span>
-        <p className="setting-description" style={{ marginBottom: '12px' }}>
+        <p className="setting-description setting-description-spaced">
           Select a built-in palette theme for your workspace.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {Object.values(BACKGROUND_THEMES).map((theme) => (
+        <div className="setting-theme-grid">
+          {themes.map((theme) => (
             <button
               key={theme.id}
               type="button"
@@ -76,10 +76,10 @@ export const CustomBackgroundContent = () => {
           <label className="setting-title" htmlFor="custom-image-url">
             Custom Background Image URL
           </label>
-          <p className="setting-description" style={{ marginBottom: '10px' }}>
+          <p className="setting-description setting-description-spaced">
             Paste a direct HTTPS link to an image to set as your backdrop.
           </p>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div className="setting-inline-row">
             <input
               id="custom-image-url"
               type="text"
@@ -110,12 +110,12 @@ export const CustomBackgroundContent = () => {
 };
 
 // Tab 2: Wallpaper template selector and backdrop reset controls
-export const AddTemplateContent = () => {
+export const AddTemplateContent = ({ presets = PRESET_WALLPAPERS }) => {
   return (
     <div>
       <h3 className="settings-viewport-header">Add Template</h3>
 
-      {/* Grid of clickable preset wallpaper cards */}
+      {/* Grid of clickable preset wallpaper cards passed via presets prop */}
       <div className="setting-group-card">
         <span className="setting-title">Canvas Controls</span>
         <p className="setting-description">
@@ -123,7 +123,7 @@ export const AddTemplateContent = () => {
         </p>
 
         <div className="bg-wallpaper-grid">
-          {PRESET_WALLPAPERS.map((preset) => (
+          {presets.map((preset) => (
             <div
               key={preset.id}
               role="button"
@@ -160,21 +160,21 @@ export const AddTemplateContent = () => {
 };
 
 // Tab 3: Form to submit requests for new custom panels
-export const RequestPanelContent = () => {
-  // Local state for the requested panel name and feedback banner
+export const RequestPanelContent = ({ onSubmitRequest }) => {
   const [panelTitle, setPanelTitle] = useState('');
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
 
-  // Validates input and displays confirmation feedback on submit
   const handleRequestPanel = (e) => {
     e.preventDefault();
-    if (!panelTitle.trim()) {
+    const trimmed = panelTitle.trim();
+    if (!trimmed) {
       setStatusMessage({ type: 'error', text: 'Please provide a panel title.' });
       return;
     }
+    if (onSubmitRequest) onSubmitRequest(trimmed);
     setStatusMessage({
       type: 'success',
-      text: `Success: Panel request for "${panelTitle.trim()}" sent to administration database review.`,
+      text: `Success: Panel request for "${trimmed}" sent to administration database review.`,
     });
     setPanelTitle('');
   };
@@ -183,13 +183,12 @@ export const RequestPanelContent = () => {
     <div>
       <h3 className="settings-viewport-header">Request New Panel</h3>
 
-      {/* Panel request submission card */}
       <div className="setting-group-card">
         <form onSubmit={handleRequestPanel}>
           <label className="setting-title" htmlFor="panel-title-input">
             Propose Custom Production Panel
           </label>
-          <p className="setting-description" style={{ marginBottom: '12px' }}>
+          <p className="setting-description setting-description-spaced">
             Submit a request for a new widget or panel module to be added to the registry.
           </p>
 
@@ -205,18 +204,16 @@ export const RequestPanelContent = () => {
             placeholder="Database Panel, Analytics Graph..."
           />
 
-          {/* Submit button and inline status feedback */}
-          <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div className="setting-submit-row">
             <button type="submit" className="theme-btn">
               Transmit Review Request
             </button>
 
             {statusMessage.text && (
               <span
-                style={{
-                  fontSize: '0.85rem',
-                  color: statusMessage.type === 'error' ? '#f87171' : '#66c0f4',
-                }}
+                className={`setting-status-msg ${
+                  statusMessage.type === 'error' ? 'error' : ''
+                }`}
               >
                 {statusMessage.text}
               </span>
@@ -228,60 +225,29 @@ export const RequestPanelContent = () => {
   );
 };
 
-// Dynamic tab registry: add any new tab object here and it automatically appears in the modal
-export const SETTINGS_TABS = [
-  {
-    id: 'customizer',
-    icon: '🎨',
-    label: 'Custom Background',
-    component: CustomBackgroundContent,
-  },
-  {
-    id: 'presets',
-    icon: '🖼️',
-    label: 'Add Template',
-    component: AddTemplateContent,
-  },
-  {
-    id: 'request',
-    icon: '📥',
-    label: 'Request New Panel',
-    component: RequestPanelContent,
-  },
-];
-
-// Global modal shell that renders sidebar tab buttons and displays the active tab via children
+// Global modal shell that receives tabs, activeTab, onSelectTab, and children via props
 const SettingsOverlay = ({
   isOpen,
   onClose,
   title = 'Settings',
-  tabs = SETTINGS_TABS,
-  defaultTab,
+  tabs = [],
+  activeTab,
+  onSelectTab,
+  portalSelector = '.mosaic-workspace',
   children,
 }) => {
-  // Tracks which tab is currently selected inside the modal
-  const [activeTab, setActiveTab] = useState(defaultTab || (tabs && tabs[0].id) || '');
-
-  // Hide modal completely when closed
   if (!isOpen) return null;
 
-  // Finds the matching tab entry and its component from the registry
-  const currentTab = tabs.find((tab) => tab.id === activeTab) || tabs[0];
-  const ActiveComponent = currentTab ? currentTab.component : null;
+  const portalTarget = document.querySelector(portalSelector) || document.body;
 
-    // Teleport modal to the end of .mosaic-workspace (or body) so it always sits above ANY panel
-  const portalTarget = document.querySelector('.mosaic-workspace') || document.body;
-
-  // Full-area backdrop covering only the workspace body; clicking outside closes the modal
   return createPortal(
     <div className="settings-overlay" onClick={onClose}>
-      {/* Two-column modal container */}
       <div
         id="config-modal-view"
         className="settings-modal"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Left sidebar navigation dynamically generated from the tabs array */}
+        {/* Left sidebar navigation rendered from passed tabs prop */}
         <nav className="settings-sidebar-nav">
           <div className="settings-sidebar-title">{title}</div>
 
@@ -290,8 +256,8 @@ const SettingsOverlay = ({
               key={tab.id}
               type="button"
               disabled={tab.disabled}
-              className={`tab-btn ${currentTab?.id === tab.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
+              className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+              onClick={() => onSelectTab?.(tab.id)}
             >
               {tab.icon && <span>{tab.icon}</span>}
               <span>{tab.label}</span>
@@ -299,14 +265,11 @@ const SettingsOverlay = ({
           ))}
         </nav>
 
-        {/* Right content viewport rendering custom children or the active tab component */}
+        {/* Right content viewport rendering passed children */}
         <div className="settings-viewport">
-          <div>
-            {children || (ActiveComponent && React.createElement(ActiveComponent))}
-          </div>
+          <div>{children}</div>
 
-          {/* Footer close button */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
+          <div className="settings-footer">
             <button type="button" className="theme-btn" onClick={onClose}>
               Close
             </button>

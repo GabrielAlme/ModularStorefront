@@ -30,7 +30,7 @@ const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChang
               draggable={!locked}
               className={locked ? 'panel-locked' : ''}
               title={
-                <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <span className="panel-title-group">
                   <PanelLockButton
                     isLocked={locked}
                     onToggle={() => togglePanelLock(id)}

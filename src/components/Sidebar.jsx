@@ -1,14 +1,25 @@
 import React, { useState } from 'react';
-import SettingsOverlay from './SettingsOverlay';
+import SettingsOverlay, {
+  CustomBackgroundContent,
+  AddTemplateContent,
+  RequestPanelContent,
+} from './SettingsOverlay';
 
-// Left workspace sidebar containing the settings button and global settings modal
-const Sidebar = () => {
-  // Controls whether the global settings modal overlay is visible
+const SETTINGS_TABS = [
+  { id: 'customizer', icon: '🎨', label: 'Custom Background', component: CustomBackgroundContent },
+  { id: 'presets', icon: '🖼️', label: 'Add Template', component: AddTemplateContent },
+  { id: 'request', icon: '📥', label: 'Request New Panel', component: RequestPanelContent },
+];
+
+const Sidebar = ({ tabs = SETTINGS_TABS }) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState(tabs[0]?.id || '');
+
+  const currentTab = tabs.find((tab) => tab.id === activeTab) || tabs[0];
+  const ActiveTabComponent = currentTab?.component;
 
   return (
     <div className="sidebar">
-      {/* Icon-only settings trigger button sized via --settings-icon-size */}
       <button
         type="button"
         className="sidebar-settings-btn"
@@ -19,11 +30,15 @@ const Sidebar = () => {
         ⚙️
       </button>
 
-      {/* Single global settings modal replacing the three stacked tab modals */}
       <SettingsOverlay
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
-      />
+        tabs={tabs}
+        activeTab={currentTab?.id}
+        onSelectTab={setActiveTab}
+      >
+        {ActiveTabComponent && React.createElement(ActiveTabComponent)}
+      </SettingsOverlay>
     </div>
   );
 };
