@@ -5,20 +5,41 @@ const router = Router();
 
 // GET /api/products            all products
 // GET /api/products?store_id=1 only one store's products
-router.get('/', async (req, res) => {
-    if (req.query.store_id !== undefined) {
-        const storeId = Number(req.query.store_id);
-        if (!Number.isInteger(storeId)) return res.status(400).json({ error: 'store_id must be a number' });
+// router.get('/', async (req, res) => {
+//     if (req.query.store_id !== undefined) {
+//         const storeId = Number(req.query.store_id);
+//         if (!Number.isInteger(storeId)) return res.status(400).json({ error: 'store_id must be a number' });
+
+//         const { rows } = await pool.query(
+//             'SELECT * FROM products WHERE store_id = $1 ORDER BY product_id',
+//             [storeId]
+//         );
+//         return res.json(rows);
+//     }
+    
+//     const { rows } = await pool.query('SELECT * FROM products ORDER BY product_id');
+//     res.json(rows);
+// });
+
+router.get("/", async (req, res) => {
+    try {
+        if (req.query.ids) {
+            const ids = req.query.ids.split(",").map(Number).filter(Number.isInteger);
+            const { rows } = await pool.query(
+                "SELECT product_id, product_name, description, price, image_url FROM products WHERE product_id = ANY($1)",
+                [ids]
+            );
+            return res.json(rows);
+        }
 
         const { rows } = await pool.query(
-            'SELECT * FROM products WHERE store_id = $1 ORDER BY product_id',
-            [storeId]
+            "SELECT product_id, product_name, description, price, image_url FROM products ORDER BY product_name"
         );
-        return res.json(rows);
+        res.json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Failed to load products" });
     }
-    
-    const { rows } = await pool.query('SELECT * FROM products ORDER BY product_id');
-    res.json(rows);
 });
 
 // GET /api/products/:id
