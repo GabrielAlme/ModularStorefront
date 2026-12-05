@@ -6,7 +6,9 @@ body {
 h1, h2, h3, p {
   cursor: default;
 }
-
+.homeText {
+  padding-left: 10px;
+}
 .app{
   height: 100vh;
   display: grid;
