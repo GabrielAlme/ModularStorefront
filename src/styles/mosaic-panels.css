@@ -56,3 +56,26 @@
   content: '✕';
   font-size: large;
 }
+
+/* top-left panel lock button and title alignment */
+.mosaic-theme .panel-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.mosaic-theme .panel-lock-btn {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.mosaic-theme .panel-lock-icon {
+    width: 1em;
+    height: 1em;
+    display: block;
+}

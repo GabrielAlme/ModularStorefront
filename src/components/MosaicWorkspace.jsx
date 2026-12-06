@@ -17,6 +17,7 @@ const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChang
         value={layout}
         onChange={onChange}
         zeroStateView={<h1>Add a panel from the dropdown menu</h1>}
+        resize={{ minimumPaneSizePercentage: 1 }}
         renderTile={(id, path) => {
           // Moves through the tree and creates a mosaic window for each leaf it hits
           const { title, component: Component } = PANELS[panels[id].type];
@@ -29,7 +30,7 @@ const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChang
               draggable={!locked}
               className={locked ? 'panel-locked' : ''}
               title={
-                <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <span className="panel-title-group">
                   <PanelLockButton
                     isLocked={locked}
                     onToggle={() => togglePanelLock(id)}

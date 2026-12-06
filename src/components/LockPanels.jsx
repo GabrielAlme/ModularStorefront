@@ -1,40 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-
-// Standard black-and-white closed padlock icon
-export const LockIcon = ({ size = 14 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#111111"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <rect x="4" y="11" width="16" height="10" rx="2" fill="#111111" />
-    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-  </svg>
-);
-
-// Standard black-and-white open padlock icon
-export const UnlockIcon = ({ size = 14 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="#111111"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <rect x="4" y="11" width="16" height="10" rx="2" fill="#ffffff" />
-    <path d="M8 11V7a4 4 0 0 1 7.8-1.2" />
-  </svg>
-);
+import LockIcon from './LockIcon.jsx';
+import UnlockIcon from './UnlockIcon.jsx';
 
 // Builds a user-specific storage key so locked panels stay tied to the logged-in account
 const getLockStorageKey = (user) => {
@@ -112,30 +78,28 @@ export const usePanelLocks = (user, initialLockedIds = []) => {
   };
 };
 
-// Top-left panel header button that switches between black-and-white lock and unlock icons
-export const PanelLockButton = ({ isLocked, onToggle }) => {
+// Top-left panel header button that switches between lock and unlock icon components
+export const PanelLockButton = ({
+  isLocked,
+  onToggle,
+  lockedLabel = 'Unlock panel',
+  unlockedLabel = 'Lock panel in place',
+}) => {
+  const label = isLocked ? lockedLabel : unlockedLabel;
+
   return (
     <button
       type="button"
+      className="panel-lock-btn"
       onClick={(e) => {
         e.stopPropagation();
         onToggle();
       }}
       onMouseDown={(e) => e.stopPropagation()}
-      title={isLocked ? 'Unlock panel' : 'Lock panel in place'}
-      aria-label={isLocked ? 'Unlock panel' : 'Lock panel in place'}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'transparent',
-        border: 'none',
-        padding: '2px 6px 2px 0',
-        marginRight: '4px',
-        cursor: 'pointer',
-      }}
+      title={label}
+      aria-label={label}
     >
-      {isLocked ? <LockIcon size={14} /> : <UnlockIcon size={14} />}
+      {isLocked ? <LockIcon /> : <UnlockIcon />}
     </button>
   );
 };
