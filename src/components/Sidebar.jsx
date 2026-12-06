@@ -8,7 +8,8 @@ import SettingsOverlay, {
 const SETTINGS_TABS = [
   { id: 'customizer', icon: '🎨', label: 'Custom Background', component: CustomBackgroundContent },
   { id: 'presets', icon: '🖼️', label: 'Add Template', component: AddTemplateContent },
-  { id: 'request', icon: '📥', label: 'Request New Panel', component: RequestPanelContent },
+  //Unfinished
+  //{ id: 'request', icon: '📥', label: 'Request New Panel', component: RequestPanelContent },
 ];
 
 const Sidebar = ({ tabs = SETTINGS_TABS }) => {
