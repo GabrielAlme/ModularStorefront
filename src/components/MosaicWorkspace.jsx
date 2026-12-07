@@ -5,7 +5,7 @@ import { PanelLockButton, usePanelLocks } from './LockPanels';
 import 'react-mosaic-component/react-mosaic-component.css';
 import '../styles/mosaic-panels.css';
 
-const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChange }) => {
+const MosaicWorkspace = ({ panels, panelData, panelErrors, onPanelDataChange, layout, onChange }) => {
   // Tie locked panels to the currently logged-in user
   const { user } = useAuth();
   const { isPanelLocked, togglePanelLock } = usePanelLocks(user);
@@ -40,7 +40,7 @@ const MosaicWorkspace = ({ panels, panelData, onPanelDataChange, layout, onChang
               }
               toolbarControls={locked ? [] : [<RemoveButton key="remove" />]}
             >
-              <Component data={panelData[id]} onChange={(data) => onPanelDataChange(id, data)} editable/>
+              <Component data={panelData[id]} error={panelErrors[id]} onChange={(data) => onPanelDataChange(id, data) } editable/>
             </MosaicWindow>
           );
         }}

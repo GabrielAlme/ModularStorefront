@@ -68,11 +68,11 @@ const Workspace = () => {
   }, [token]);
 
   const saveWorkspace = () => {
-  const panelRows = Object.fromEntries(
-    Object.entries(panels).map(([id, { type }]) => [id, { type, data: panelData[id] ?? {} }])
-  );
+    const panelRows = Object.fromEntries(
+      Object.entries(panels).map(([id, { type }]) => [id, { type, data: panelData[id] ?? {} }])
+    );
 
-  fetch("/api/stores/me", {
+    fetch("/api/stores/me", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -82,7 +82,21 @@ const Workspace = () => {
         layout: { layout, panels, nextId: nextId.current },
         panels: panelRows,
       }),
-    }).catch(console.error);
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data.panelIds) {
+            setPanelErrors(Object.fromEntries(
+              data.panelIds.map((id) => [id, "This contains language that isn't allowed"])
+            ));
+          }
+          throw new Error(data.error ?? "Couldn't save your project. Try again.");
+        }
+        setPanelErrors({});
+        alert("Project saved!");
+      })
+    .catch((err) => alert(err.message));
   };
 
   const saveHeight = (height) => {
@@ -183,7 +197,7 @@ const Workspace = () => {
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
-          <MosaicWorkspace panels={panels} panelData={panelData} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+          <MosaicWorkspace panels={panels} panelData={panelData} panelErrors={panelErrors} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
 

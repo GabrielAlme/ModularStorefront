@@ -1,6 +1,6 @@
 import FilteredTextArea from "../components/children/FilteredTextArea";
 
-const HeaderPanel = ({ data, onChange, editable}) => {
+const HeaderPanel = ({ data, onChange, error, editable}) => {
     const text = data?.text ?? "";
 
     if (!editable) {
