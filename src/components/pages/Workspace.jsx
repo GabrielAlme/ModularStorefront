@@ -35,6 +35,10 @@ const Workspace = () => {
 // functions and use states related to loading the workspace panels
   const updatePanelData = (id, data) => {
     setPanelData(prev => ({ ...prev, [id]: data }));
+    setPanelErrors(prev => {
+      const { [id]: removed, ...rest } = prev;
+      return rest;
+    });
   };
   
   useEffect (() => {
