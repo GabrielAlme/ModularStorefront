@@ -2,6 +2,7 @@ import { Router } from 'express';
 import pool from '../db.js';
 import { requireAuth } from "../middleware/requireAuth.js";
 import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from "obscenity";
+import { slugHasProfanity, hasProfanity } from '../utils/profanity.js'; 
 
 const profanityMatcher = new RegExpMatcher({
   ...englishDataset.build(),
@@ -60,6 +61,13 @@ router.get("/me", requireAuth, async (req, res) => {
 
 //saves the layout to the stores table
 router.put("/me", requireAuth, async (req, res) => {
+    const flagged = Object.entries(req.body.panels ?? {})
+    .filter(([, panel]) => hasProfanity(panel.data))
+    .map(([id]) => Number(id));
+
+    if (flagged.length > 0) {
+        return res.status(400).json({ error: "Some of your text contains language that isn't allowed", panelIds: flagged });
+    }
     const client = await pool.connect();
     try {
         await client.query("BEGIN");
@@ -209,7 +217,7 @@ function validateSlug(raw) {
   if (slug.length < 3 || slug.length > 50) return { error: "Name must be 3-50 characters" };
   if (!SLUG_PATTERN.test(slug)) return { error: "Please use lowercase letters, numbers, and dashes instead of spaces" };
   if (RESERVED.includes(slug)) return { error: "That name is reserved" };
-  if (profanityMatcher.hasMatch(slug) || profanityMatcher.hasMatch(slug.replace(/-/g, ""))) {
+  if (slugHasProfanity(slug)) {
     return { error: "That name isn't allowed" };
 }
   return { slug };
