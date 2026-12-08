@@ -920,3 +920,13 @@ textarea.header-area-panel {
 .mosaic-window-body .product-display {
   inset: var(--gap);
 }
+
+
+
+
+
+
+.no-site-text{
+  display: flex;
+  flex-direction: column;
+}
