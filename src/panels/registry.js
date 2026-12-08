@@ -3,6 +3,7 @@ import TextAreaPanel from "./TextAreaPanel"
 import HeaderPanel from "./HeaderPanel"
 import DisplayPanel from "./DisplayPanel"
 import EmptySpacePanel from "./EmptySpacePanel"
+import ShapePanel from "./ShapePanel"
 
 // Never reuse, reorder, or delete a number. Retired panels keep their slot.
 export const PANELS = {
@@ -12,4 +13,5 @@ export const PANELS = {
     4 : { title: "Display", component: DisplayPanel },
     5 : { title: "Text Area", component: TextAreaPanel },
     6 : { title: "Empty Space Panel", component: EmptySpacePanel },
+    7 : { title: "Shape Panel", component: ShapePanel},
 }
