@@ -1,28 +1,81 @@
-import React, {useState, useRef} from 'react'
+import React, {useState, useRef, useEffect} from 'react'
+import { useAuth } from '../authorization';
+import Button from './Button';
+
+const ALLOWED = ['image/png', 'image/jpeg', 'image/jpg'];
 
 const ImageUploadBox = () => {
-    const [file, setFile] = useState(null);
-    const [preview, setPreview] = useState(null);
-    const [url, setUrl] = useState('');
-    const [isDrag, setIsDrag] = useState(false);
-    const [status, setStatus] = useState('');
-    const fileInputRef = useRef(null);
+  const {token} = useAuth();
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [name, setName] = useState('');
+  const [isDrag, setIsDrag] = useState(false);
+  const [status, setStatus] = useState('');
+  const fileInputRef = useRef(null);
 
-    const handleUpload = (selectedFile) => {
-        if (selectedFile && selectedFile.type.startsWith('image/')) {
-            setFile(selectedFile);
-            setPreview(url.createObjectURL(selectedFile));
-            setStatus('');
-        } else {
-            setStatus('Please Select a valid image file');
-        }
+  useEffect(() => {
+    if(!file) {
+      setPreview(null);
+      return;
     }
+    const objectUrl = URL.createObjectURL(file);
+    setPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [file]);
+
+  const chooseFile = (f) => {
+    if (!f) return;
+    if(!ALLOWED.includes(f.type)) {
+      setStatus('Please choose a PNG, JPG, or JPEG image.');
+      return;
+    }
+    setStatus('');
+    setFile(f)
+  }
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDrag(false);
+    chooseFile(e.dataTransfer.files[0]);
+  }
+
+  const handleUpload = async (e) => {
+    ev.preventDefault();
+
+    const data = new FormData();
+    data.append('file', file);
+    data.append('filename', name.trim());
+
+  }
+
   return (
     <div>
       <form onSubmit={handleUpload}>
-        <input className="form-control" ref={(ref) => {this.uploadInput = ref; }} type="file" />
-        <input className="form-control" ref={(ref) => {this.fileName = ref; }} type="text" placeholdr="(Optional) name for the file" />
-        <button className="btn btn-success" type>Upload</button>
+        <div className="dropbox"
+          onDragOver={(e) => { e.preventDefault(); setIsDrag(true); }}
+          onDragLeave={() => setIsDrag(false)}
+          onDrop={handleDrop}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {preview ? ( <img src={preview} alt="Preview" className="img_preview"/> ) : ( <p>Drag and image or click to browse</p>) }
+          <input 
+          ref={fileInputRef} 
+          type="file" 
+          accept={ALLOWED.join(',')} 
+          hidden 
+          onChange={(e) => chooseFile(e.target.files[0])}
+          />
+        </div>
+
+        <input 
+        type="text"
+        value={name}
+        onChange={(e) => SiteRename(e.target.value)}
+        placeholder="(Optional) Name for the file"
+        />
+
+        <Button className="nav_btn" type="submit" disabled={!file}>Upload</Button>
+        {status && <p>{status}</p>}
       </form>
     </div>
   )
