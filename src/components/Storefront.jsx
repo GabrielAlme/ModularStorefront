@@ -21,7 +21,7 @@ const Storefront = () => {
   if (store === null) return (
     <div className="no-site-text">
       <p> This store doesn't exist. Want to create it?</p>
-      <div>
+      <div className="no-site-link">
         <p> Create your own store for free at: </p>
         <a href="https://window-shop.gabedoeswebsites.dev/" target="_blank" rel="noopener noreferrer">window-shop.gabedoeswebsites.dev</a>
       </div>
