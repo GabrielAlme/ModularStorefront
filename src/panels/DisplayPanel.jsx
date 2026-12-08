@@ -46,7 +46,7 @@ const DisplayPanel = ({ data, onChange, editable}) => {
 
 
   return (
-    <div className="product-display">
+    <div className="product-display-editable">
       <SearchBar registry={registry} onSelect={addProduct} searchPrompt={"Search products..."}/>
       <div className="product-grid">
         {selected.map((p) => (

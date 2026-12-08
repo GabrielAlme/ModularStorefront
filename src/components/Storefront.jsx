@@ -18,7 +18,15 @@ const Storefront = () => {
   }, [slug]);
 
   if (store === undefined) return <p> Loading... </p>;
-  if (store === null) return <p> This store doesn't exist.</p>;
+  if (store === null) return (
+    <div className="no-site-text">
+      <p> This store doesn't exist. Want to create it?</p>
+      <div className="no-site-link">
+        <p> Create your own store for free at:&nbsp;</p>
+        <a href="https://window-shop.gabedoeswebsites.dev/" target="_blank" rel="noopener noreferrer">window-shop.gabedoeswebsites.dev</a>
+      </div>
+    </div>
+  );
   
   const site = store.layout;
   if (site.layout == null) return <p>This store is still being set up. Come back later.</p>;

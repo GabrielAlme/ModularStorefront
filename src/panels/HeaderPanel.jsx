@@ -1,4 +1,6 @@
-const HeaderPanel = ({ data, onChange, editable}) => {
+import FilteredTextArea from "../components/children/FilteredTextArea";
+
+const HeaderPanel = ({ data, onChange, error, editable}) => {
     const text = data?.text ?? "";
 
     if (!editable) {
@@ -8,7 +10,7 @@ const HeaderPanel = ({ data, onChange, editable}) => {
 
   return (
     <div>
-      <textarea className="header-area-panel" value={text} onChange={(e) => onChange({ text: e.target.value })} placeholder="Your text here" />
+      <FilteredTextArea className="header-area-panel" value={text} onChange={(e) => onChange({ text: e.target.value })} placeholder="Your text here" error={error}/>
     </div>
   )
 }

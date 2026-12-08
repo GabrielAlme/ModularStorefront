@@ -26,22 +26,19 @@ const Workspace = () => {
   const [showPreview, setShowPreview] = useState(false);
   const [pageHeight, setPageHeight] = useState(DEFAULT_PAGE_HEIGHT);
   const [naming, setNaming] = useState(false);
+  const [panelErrors, setPanelErrors] = useState({});
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
 
 
 // functions and use states related to loading the workspace panels
-async function loadWorkspace(userId) {
-    const res = await fetch(`/api/layouts/${userId}`);
-    if (!res.ok) return { panels: {}, nextId: 1, layout: null };
-    const data = await res.json();
-    const saved = data.layout ?? {};
-    return { panels: saved.panels ?? {}, nextId: saved.nextId ?? 1, layout: saved.layout ?? null} //checks local storage for the stored layout of panels, if there is no layout stored it upates it to the values on the right
-  };
-
   const updatePanelData = (id, data) => {
     setPanelData(prev => ({ ...prev, [id]: data }));
+    setPanelErrors(prev => {
+      const { [id]: removed, ...rest } = prev;
+      return rest;
+    });
   };
   
   useEffect (() => {
@@ -71,11 +68,11 @@ async function loadWorkspace(userId) {
   }, [token]);
 
   const saveWorkspace = () => {
-  const panelRows = Object.fromEntries(
-    Object.entries(panels).map(([id, { type }]) => [id, { type, data: panelData[id] ?? {} }])
-  );
+    const panelRows = Object.fromEntries(
+      Object.entries(panels).map(([id, { type }]) => [id, { type, data: panelData[id] ?? {} }])
+    );
 
-  fetch("/api/stores/me", {
+    fetch("/api/stores/me", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -85,7 +82,21 @@ async function loadWorkspace(userId) {
         layout: { layout, panels, nextId: nextId.current },
         panels: panelRows,
       }),
-    }).catch(console.error);
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (data.panelIds) {
+            setPanelErrors(Object.fromEntries(
+              data.panelIds.map((id) => [id, "This contains language that isn't allowed"])
+            ));
+          }
+          throw new Error(data.error ?? "Couldn't save your project. Try again.");
+        }
+        setPanelErrors({});
+        alert("Project saved!");
+      })
+    .catch((err) => alert(err.message));
   };
 
   const saveHeight = (height) => {
@@ -99,12 +110,6 @@ async function loadWorkspace(userId) {
       body: JSON.stringify({ height }),
     }).catch(console.error);
   };
-
-  useEffect(() => {
-    if (!loaded) return;
-    const timer = setTimeout(() => saveWorkspace({ layout, panels, nextId: nextId.current }), 500);
-    return () => clearTimeout(timer);
-  }, [layout, panels, loaded]);
 
 //functions for handling when panels are added and updating the layout
   const addPanel = (type) => {
@@ -192,7 +197,7 @@ async function loadWorkspace(userId) {
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
-          <MosaicWorkspace panels={panels} panelData={panelData} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+          <MosaicWorkspace panels={panels} panelData={panelData} panelErrors={panelErrors} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
 
