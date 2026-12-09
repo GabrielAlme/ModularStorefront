@@ -32,8 +32,10 @@ const Storefront = () => {
   if (site.layout == null) return <p>This store is still being set up. Come back later.</p>;
   console.log("site", site);
   return (
-    <div style= {{ height: pageHeightToCss(store.height ?? DEFAULT_PAGE_HEIGHT) }}>
-      <PanelRender node={site.layout} panels={site.panels} panelData={store.panelData}/>
+    <div style= {{ position: "relative", overflow: "hidden", height: pageHeightToCss(store.height ?? DEFAULT_PAGE_HEIGHT) }}>
+      <div className="site-layout">
+        <PanelRender node={site.layout} panels={site.panels} panelData={store.panelData}/>
+      </div>
     </div>
   );
 }

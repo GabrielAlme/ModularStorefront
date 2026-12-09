@@ -45,6 +45,8 @@
   --modal-btn-gradient: linear-gradient(90deg, #06bfff 0%, #2d73ff 100%);
   --modal-danger-bg: #991b1b;
   --modal-danger-hover: #b91c1c;
+
+  --panel-gap: 1.5rem;
 }
 
 body {
@@ -969,10 +971,16 @@ textarea.header-area-panel {
   inset: var(--gap);
 }
 
+/* extra css stuff that i dont care to label rn */
+.site-layout {
+  position: absolute;
+  inset: calc(var(--panel-gap) / -2);
+}
 
-
-
-
+.site-panel{
+  position: absolute;
+  inset: calc(var(--panel-gap) / 2);
+}
 
 .no-site-text{
   display: flex;
