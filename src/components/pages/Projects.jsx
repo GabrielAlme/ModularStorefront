@@ -36,8 +36,11 @@ const Projects = () => {
         <div className="projects">
             <h1>{token ? `Your Projects:` : 'Please log in to save your projects'}</h1><br />
             <button className="nav_btn" onClick = {() => setAdding(true)}>
-                + New Project
+                + New Project 
             </button>
+            <div style = {{paddingBottom: '0.5rem'}}>
+
+            </div>
             {adding && <SiteCreation onClose={() => setAdding(false)} onCreated={handleCreated} />}
             {stores === null ? (
                 <p>Loading...</p>
