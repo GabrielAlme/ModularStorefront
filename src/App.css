@@ -131,6 +131,7 @@ h1, h2, h3, p {
 /* Styles links to look like buttons, can also be used for regular buttons */
 .nav_btn {
   margin-left: .5rem;
+  margin: 3px;
   padding: 0px 10px;
   height: 2rem;
   width: auto;
