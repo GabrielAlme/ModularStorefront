@@ -10,13 +10,13 @@ const CarouselDisplayPanel = ({ data, onChange, editable }) => {
   const [page, setPage] = useState(0);
 
   const measure = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const total = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth));
-    const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-    setPages(total);
-    setPage(atEnd ? total - 1 : Math.round(track.scrollLeft / track.clientWidth));
-  };
+  const track = trackRef.current;
+  if (!track || track.clientWidth === 0) return;
+  const total = Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth));
+  const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+  setPages(total);
+  setPage(atEnd ? total - 1 : Math.round(track.scrollLeft / track.clientWidth));
+};
 
   useEffect(() => {
     const observer = new ResizeObserver(measure);
