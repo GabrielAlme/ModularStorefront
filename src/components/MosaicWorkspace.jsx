@@ -16,7 +16,7 @@ const MosaicWorkspace = ({ panels, panelData, panelErrors, onPanelDataChange, la
         className="mosaic-theme"
         value={layout}
         onChange={onChange}
-        zeroStateView={<h1>Add a panel from the dropdown menu</h1>}
+        zeroStateView={<h1>Add a panel from the panel search menu</h1>}
         resize={{ minimumPaneSizePercentage: 1 }}
         renderTile={(id, path) => {
           // Moves through the tree and creates a mosaic window for each leaf it hits
