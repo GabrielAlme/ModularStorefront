@@ -67,10 +67,10 @@ const ImageUploadBox = () => {
           />
         </div>
 
-        <input 
+        <input className="text_box"
         type="text"
         value={name}
-        onChange={(e) => SiteRename(e.target.value)}
+        onChange={(e) => setName(e.target.value)}
         placeholder="(Optional) Name for the file"
         />
 

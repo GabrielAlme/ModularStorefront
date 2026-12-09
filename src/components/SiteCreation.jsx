@@ -24,8 +24,7 @@ const SiteCreation = ({ onClose, onCreated }) => {
                 return;
             }
             onCreated(data);
-        } catch {
-            setError("Couldn't reach the server, try again");
+        } catch {            setError("Couldn't reach the server, try again");
         }finally {
             setSubmitting(false);
         }

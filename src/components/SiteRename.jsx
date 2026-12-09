@@ -41,7 +41,7 @@ const SiteRename = ({onClose}) => {
   return (
     <Modal isOpen onClose={onClose}>
         <h2>Rename your project:</h2>
-        <input
+        <input className="text_box"
         type="text"
         value={newName}
         onChange={(e) => setNewName(e.target.value)}
