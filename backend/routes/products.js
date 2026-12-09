@@ -23,18 +23,18 @@ const router = Router();
 
 router.get("/", async (req, res) => {
     try {
+        const base = `
+            SELECT p.product_id, p.product_name, p.description, p.price, p.image_url, s.sale_price
+            FROM products p
+            LEFT JOIN on_sale s ON s.product_id = p.product_id AND s.store_id = 0`;
+
         if (req.query.ids) {
             const ids = req.query.ids.split(",").map(Number).filter(Number.isInteger);
-            const { rows } = await pool.query(
-                "SELECT product_id, product_name, description, price, image_url FROM products WHERE product_id = ANY($1)",
-                [ids]
-            );
+            const { rows } = await pool.query(`${base} WHERE p.product_id = ANY($1)`, [ids]);
             return res.json(rows);
         }
 
-        const { rows } = await pool.query(
-            "SELECT product_id, product_name, description, price, image_url FROM products ORDER BY product_name"
-        );
+        const { rows } = await pool.query(`${base} ORDER BY p.product_name`);
         res.json(rows);
     } catch (err) {
         console.error(err);
