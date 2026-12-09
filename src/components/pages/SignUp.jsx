@@ -53,11 +53,11 @@ const SignUp = () => {
   }
 
   return (
-    <div>
+    <div className="homeText">
       <h2>Sign Up:</h2>
       <form onSubmit={handleSubmit}>
         <label>Enter your name: <br />
-          <input 
+          <input className="text_box"
             type = "text"
             value={name}
             onChange = {(e) => setName(e.target.value)}
@@ -65,7 +65,7 @@ const SignUp = () => {
           />
         </label><br /><br />
         <label>Enter your Username:<br />
-          <input 
+          <input className="text_box"
             type = "text"
             value = {user}
             onChange={(e) => setUser(e.target.value)}
@@ -73,7 +73,7 @@ const SignUp = () => {
           />
         </label><br /><br />
         <label>Enter your email: <br />
-          <input 
+          <input className="text_box"
             type = "email"
             value = {email}
             onChange = {(e) => setEmail(e.target.value)}
@@ -81,7 +81,7 @@ const SignUp = () => {
           />
         </label><br /><br />
         <label>Enter your password: <br />
-          <input 
+          <input className="text_box"
             type = "password" 
             value = {pass}
             onChange={(e) => setPass(e.target.value)}
@@ -89,14 +89,14 @@ const SignUp = () => {
           />
         </label><br /><br />
         <label>Confirm password: <br />
-          <input 
+          <input className="text_box"
             type = "password"
             value = {confirm}
             onChange={(e) => setConfirm(e.target.value)}
             required
           />
         </label><br /><br />
-        <input type="submit" />
+        <input className="nav_btn" type="submit" />
         {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
 

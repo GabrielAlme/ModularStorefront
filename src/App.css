@@ -185,7 +185,17 @@ h1, h2, h3, p {
   border-radius: 8px;
   width: auto;
   height: auto;
+}
 
+.text_box {
+  width: 15rem;
+  height: 1rem;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin: 5px;
+  font-size: 0.95rem;
+  font-family: Arial;
+  background-color: var(--control-bg);
 }
 
 .img_preview {
@@ -199,6 +209,7 @@ h1, h2, h3, p {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  cursor: pointer;
 }
 
 .list-row {
@@ -239,10 +250,6 @@ h1, h2, h3, p {
 .projects{
   padding-left: 15px;
   padding-right: 15px;
-}
-
-.projects-button{
-  margin-bottom: 20px;
 }
 
 /* workshop styling */
@@ -326,11 +333,23 @@ h1, h2, h3, p {
   list-style: none;
   display: block;
   padding: 0;
+  cursor: pointer;
 }
 
 .drop-list li {
   border-bottom: 1px solid var(--border-color);
   padding: 0.5rem;
+}
+.drop-list li:first-child {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+.drop-list li:last-child {
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+.drop-list li:hover {
+  background-color: var(--hover-bg);
 }
 
 .drop-list li:last-child{
@@ -361,6 +380,10 @@ h1, h2, h3, p {
   width: 30rem;
   max-height: 200px;
   overflow-y: auto;
+  cursor: pointer;
+}
+.search-list li:hover {
+  background-color: var(--hover-bg);
 }
 
 .search-list li {
@@ -487,6 +510,7 @@ body,
 .search-list {
   color: var(--chrome-surface-text);
 }
+
 
 .sidebar-settings-btn {
   background: none;

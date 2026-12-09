@@ -41,11 +41,11 @@ const LoginPage = () => {
   }
 
   return (
-    <div>
+    <div className="homeText">
       <h2>Log In:</h2>
       <form onSubmit={handleSubmit}>
         <label>Enter Email:<br />
-            <input 
+            <input className="text_box"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -54,14 +54,14 @@ const LoginPage = () => {
         </label>
         <br /><br />
         <label>Enter Password:<br />
-          <input
+          <input className="text_box"
             type="password"
             value={pass}
             onChange={(e) => setPass(e.target.value)}
             required
             />
         </label><br /><br />
-        <input type="submit" onClick={() => console.log("clicked")} />
+        <input className="nav_btn" type="submit" onClick={() => console.log("clicked")} />
         {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
 
