@@ -43,29 +43,29 @@ const Workspace = () => {
   };
   
   useEffect (() => {
-        fetch("/api/stores/me", {
-          headers: { Authorization: `Bearer ${token}` },
-        }).then((res) => {
-          if (res.status === 401) {
-            //logout();
-            navigate("/SignIn");
-            return null;
-          }
-          if (res.status === 404) {
-            navigate("/Projects");
-            return null;
-          }
-          if (!res.ok) throw new Error(`Store request failed ${res.status}`);
-          return res.json();
-        }).then((store) => {
-          const saved = store?.layout ?? {};
-          setLayout(saved.layout ?? null);
-          setPanels(saved.panels ?? {});
-          setPanelData(store.panelData ?? {});
-          setPageHeight(store.height ?? DEFAULT_PAGE_HEIGHT);
-          nextId.current = saved.nextId ?? 1;
-          setLoaded(true);
-        }).catch(console.error);
+    fetch("/api/stores/me", {
+      headers: { Authorization: `Bearer ${token}` },
+    }).then((res) => {
+      if (res.status === 401) {
+        navigate("/SignIn");
+        return null;
+      }
+      if (res.status === 404) {
+        navigate("/Projects");
+        return null;
+      }
+      if (!res.ok) throw new Error(`Store request failed ${res.status}`);
+      return res.json();
+    }).then((store) => {
+      if (!store) return;
+      const saved = store.layout ?? {};
+      setLayout(saved.layout ?? null);
+      setPanels(saved.panels ?? {});
+      setPanelData(store.panelData ?? {});
+      setPageHeight(store.height ?? DEFAULT_PAGE_HEIGHT);
+      nextId.current = saved.nextId ?? 1;
+      setLoaded(true);
+    }).catch(console.error);
   }, [token]);
 
   const saveWorkspace = () => {
