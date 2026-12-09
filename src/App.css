@@ -971,6 +971,113 @@ textarea.header-area-panel {
   inset: var(--gap);
 }
 
+/* Carousel display panel */
+
+.carousel-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  border: var(--border-color) 1px solid;
+  background-color: var(--chrome-surface-bg);
+  padding: 1rem;
+  border-radius: 1rem;
+}
+
+.carousel-panel-edit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.mosaic-window-body .carousel-panel {
+  inset: var(--gap);
+}
+
+.carousel {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.carousel-track > .product {
+  flex: 0 0 auto;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  padding-right: 1rem;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--chrome-surface-bg);
+  color: var(--chrome-surface-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-arrow:hover {
+  background: var(--hover-bg);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-arrow-left {
+  left: 0.5rem;
+}
+
+.carousel-arrow-right {
+  right: 0.5rem;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--chrome-surface-bg);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-dot:hover {
+  background: var(--hover-bg);
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  background: var(--border-color);
+}
+
 /* extra css stuff that i dont care to label rn */
 .site-layout {
   position: absolute;
