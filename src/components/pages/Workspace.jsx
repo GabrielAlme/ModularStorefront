@@ -30,6 +30,7 @@ const Workspace = () => {
   const {token, logout} = useAuth();
   const navigate = useNavigate();
   const nextId = useRef(1);
+  const NEW_PANEL_SHARE = 20;
 
 
 // functions and use states related to loading the workspace panels
@@ -111,11 +112,31 @@ const Workspace = () => {
     }).catch(console.error);
   };
 
-//functions for handling when panels are added and updating the layout
+  const addBesideTop = (node, id) => {
+    if (typeof node !== "object") {
+      return { type: "split", direction: "row", children: [node, id], splitPercentages: [50, 50] };
+    }
+
+    if (node.direction === "column") {
+      return { ...node, children: [addBesideTop(node.children[0], id), ...node.children.slice(1)] };
+    }
+
+    const n = node.children.length;
+    const old = node.splitPercentages ?? node.children.map(() => 100 / n);
+    const share = 100 / (n + 1);
+    const scale = (100 - share) / 100;
+    return {
+      ...node,
+      children: [...node.children, id],
+      splitPercentages: [...old.map(p => p * scale), share],
+    };
+  };
+
+  //functions for handling when panels are added and updating the layout
   const addPanel = (type) => {
-    const id = nextId.current++; //sets id to the current value of nextId THEN increments the value of nextId
-    setPanels(prev => ({...prev, [id] : { type } })); //now creates and object with a keyed id array and a cooresponding type for each key
-    setLayout(prev => prev ? {type: "split", direction: "column", children: [id, prev]} : id); //places the new panel on top of the others
+    const id = nextId.current++;
+    setPanels(prev => ({ ...prev, [id]: { type } }));
+    setLayout(prev => prev == null ? id : addBesideTop(prev, id));
   };
 
   const handleLayoutChange = (newLayout) => {
