@@ -6,12 +6,13 @@ import EmptySpacePanel from "./EmptySpacePanel"
 import ImageDisplay from "./ImageDisplay"
 import ShapePanel from "./ShapePanel"
 import CarouselDisplayPanel from "./CarouselDisplayPanel"
+import SaleDisplayPanel from "./SaleDisplayPanel"
 
 // Never reuse, reorder, or delete a number. Retired panels keep their slot.
 export const PANELS = {
     //1 : { title: "Image Display", component: ImageDisplay },
     2 : { title: "Header", component: HeaderPanel },
-    3 : { title: "On Sale", component: Placeholder },
+    3 : { title: "On Sale Display", component: SaleDisplayPanel },
     4 : { title: "Display", component: DisplayPanel },
     5 : { title: "Text Area", component: TextAreaPanel },
     6 : { title: "Empty Space Panel", component: EmptySpacePanel },
