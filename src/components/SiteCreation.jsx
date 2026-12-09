@@ -34,15 +34,15 @@ const SiteCreation = ({ onClose, onCreated }) => {
         <Modal isOpen onClose={onClose}>
             <form className="modal-form" onSubmit={ createStore }>
                 <h2>New Project</h2>
-                <input
+                <input className="text_box"
                     autoFocus
                     value={ slug }
                     onChange={ (e) => { setSlug(e.target.value.toLowerCase()); setError("");  }}
                     placeholder="store-name"
                 />
                 {error && <p className="modal-error">{error}</p>}
-                <button type="button" onClick={onClose}>Cancel</button>
-                <button type="submit" disabled={submitting || !slug}>Create</button>
+                <button className="nav_btn" type="button" onClick={onClose}>Cancel</button>
+                <button className="nav_btn" type="submit" disabled={submitting || !slug}>Create</button>
             </form>
         </Modal>
     );
