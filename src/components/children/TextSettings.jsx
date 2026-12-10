@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { ALIGNMENTS } from "../functions/textStyle";
+import { ALIGNMENTS, FONTS } from "../functions/textStyle";
 
-const TextSettings = ({ align, fontSize, onChange }) => {
+const TextSettings = ({ align, fontSize, font, onChange }) => {
   const [draftSize, setDraftSize] = useState(String(fontSize));
 
   useEffect(() => {
@@ -36,6 +36,11 @@ const TextSettings = ({ align, fontSize, onChange }) => {
       <button onClick={applySize} disabled={draftSize === String(fontSize)}>
         Change font
       </button>
+        <select value={font} onChange={(e) => onChange({ font: e.target.value })}>
+            {Object.entries(FONTS).map(([key, { label }]) => (
+            <option key={key} value={key}>{label}</option>
+        ))}
+  </select>
     </div>
   );
 };
