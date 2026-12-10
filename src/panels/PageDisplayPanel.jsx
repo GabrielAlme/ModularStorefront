@@ -57,9 +57,11 @@ const PageDisplayPanel = ({ data, onChange, editable }) => {
 
   if (!editable) {
     return (
-      <div className="paged-display">
-        {grid((p) => <Product key={p.product_id} product={p} />)}
-        {pager}
+      <div className="product-display">
+        <div className="paged-display">
+          {grid((p) => <Product key={p.product_id} product={p} />)}
+          {pager}
+        </div>
       </div>
     );
   }
