@@ -445,11 +445,25 @@ h1, h2, h3, p {
 /* styling for the site preview */
 .site-preview {
   position: relative;
-  width: 95vw;
-  height: 95vh;
+  width: 90vw;
+  height: 90vh;
   display: flex;
   flex-direction: column;
-  border: 1px var(--border-color);
+}
+
+.site-preview-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.site-preview-wrapper > div {
+  zoom: 0.9;
+}
+
+.modal:has(.site-preview) {
+  padding: 0;
 }
 
 .close-btn {
@@ -464,15 +478,6 @@ h1, h2, h3, p {
   cursor: pointer;
 }
 
-.site-preview-wrapper {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
-}
-
-.site-preview-wrapper > div {
-  zoom: 0.9;
-}
 
 
 /* styling for certain screen sizes (mobile, desktop, ect.*/
@@ -874,14 +879,6 @@ body,
   border-radius: 1rem;
 }
 
-textarea.text-area-panel {
-  resize: none;
-  position: absolute;
-  box-sizing: border-box;
-  width: calc(100% - 2 * var(--gap));
-  height: calc(100% - 2 * var(--gap));
-}
-
 .input-error {
   border: 2px solid var(--danger);
 }
@@ -915,14 +912,6 @@ textarea.text-area-panel {
   font-size: 3rem;
   background-color: var(--chrome-surface-bg);
   padding: 1rem;
-}
-
-textarea.header-area-panel {
-  resize: none;
-  position: absolute;
-  box-sizing: border-box;
-  width: calc(100% - 2 * var(--gap));
-  height: calc(100% - 2 * var(--gap));
 }
 
 /* display panel */
@@ -1125,4 +1114,75 @@ textarea.header-area-panel {
   font-weight: bold;
   padding: 1px 6px;
   border-radius: 4px;
+}
+
+.text-editor {
+  position: absolute;
+  inset: var(--gap);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.text-editor textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.text-settings {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.text-setting-btn.active {
+  background: var(--hover-bg);
+}
+
+.text-settings input {
+  width: 4rem;
+}
+
+.paged-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mosaic-window-body .paged-display {
+  inset: var(--gap);
+}
+
+.paged-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paged-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.paged-grid > .product {
+  min-width: 0;
+  min-height: 0;
+}
+
+.paged-controls {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.paged-number.active {
+  background: var(--hover-bg);
+  font-weight: bold;
 }
