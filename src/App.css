@@ -438,11 +438,25 @@ h1, h2, h3, p {
 /* styling for the site preview */
 .site-preview {
   position: relative;
-  width: 95vw;
-  height: 95vh;
+  width: 90vw;
+  height: 90vh;
   display: flex;
   flex-direction: column;
-  border: 1px var(--border-color);
+}
+
+.site-preview-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.site-preview-wrapper > div {
+  zoom: 0.9;
+}
+
+.modal:has(.site-preview) {
+  padding: 0;
 }
 
 .close-btn {
@@ -457,15 +471,6 @@ h1, h2, h3, p {
   cursor: pointer;
 }
 
-.site-preview-wrapper {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
-}
-
-.site-preview-wrapper > div {
-  zoom: 0.9;
-}
 
 
 /* styling for certain screen sizes (mobile, desktop, ect.*/
