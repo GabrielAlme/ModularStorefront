@@ -1,15 +1,12 @@
 import ImageUploadBox from '../components/ImageUploadBox';
 
 const ImageDisplay = ({ data, editable, onChange }) => {
-  const imageId = data?.imageId;
-
-  const image = imageId ? (
-    <img
-      src={`/api/images/${imageId}`}
-      alt={data.alt ?? ''}
-      style={{ width: data.width ?? '100%', maxWidth: '100%' }}
-      onError={(e) => { e.currentTarget.alt = 'Image not found'; }}
-    />
+  const url = data?.url;
+  console.log('ImageDisplay data:', data);
+  const image = url ? (
+    <img src={url} 
+    alt={data.alt ?? ''} 
+    className="displayImages" />
   ) : null;
 
   if (!editable) {
@@ -21,7 +18,7 @@ const ImageDisplay = ({ data, editable, onChange }) => {
       {image}
       <ImageUploadBox
         onUploaded={(result) =>
-          onChange?.({ ...data, imageId: result.image_id, alt: result.filename })
+          onChange?.({ ...data, url: result.url, publicId: result.publicId, alt: data?.alt ?? '' })
         }
       />
     </div>

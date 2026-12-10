@@ -218,7 +218,13 @@ const Workspace = () => {
       </div>
       <div className="mosaic-workspace" style={{ overflowY: "auto" }}>
         <div style={{ height: pageHeightToCss(pageHeight) }}>
-          <MosaicWorkspace panels={panels} panelData={panelData} panelErrors={panelErrors} onPanelDataChange={updatePanelData} layout={layout} onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
+          <MosaicWorkspace 
+          panels={panels} 
+          panelData={panelData} 
+          panelErrors={panelErrors} 
+          onPanelDataChange={updatePanelData} 
+          layout={layout} 
+          onChange={handleLayoutChange}/> {/* when a new panel is added/removed to/from panels object it passes the fucntion handleLayoutChange*/}
         </div>
       </div>
 

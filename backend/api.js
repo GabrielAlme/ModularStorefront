@@ -4,7 +4,7 @@ import storesRouter from './routes/stores.js';
 import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
 import usersRouter from './routes/users.js';
-import imageRouter from './routes/images.js';
+import imageRouter from './routes/cloudinaryImages.js';
 import { requireAuth } from './middleware/requireAuth.js';
 import { createUser, loginUser, getUserStores } from './routes/userQueries.js';
 import jwt from 'jsonwebtoken'

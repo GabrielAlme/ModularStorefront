@@ -4,7 +4,7 @@ import Button from './Button';
 
 const ALLOWED = ['image/png', 'image/jpeg', 'image/jpg'];
 
-const ImageUploadBox = () => {
+const ImageUploadBox = ({ onUploaded }) => {
   const {token} = useAuth();
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -66,7 +66,7 @@ const ImageUploadBox = () => {
       setFile(null);
       setName('');
       if (fileInputRef.current) fileInputRef.current.value = '';
-      onUploaded?.({ ...result, url:'api/images${result.image_id'});
+      onUploaded?.(result);
     } catch (err) {
       console.error(err);
       setStatus('Could not reach server');
