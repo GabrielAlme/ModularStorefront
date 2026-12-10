@@ -4,7 +4,7 @@ import Button from './Button';
 
 const ALLOWED = ['image/png', 'image/jpeg', 'image/jpg'];
 
-const ImageUploadBox = () => {
+const ImageUploadBox = ({ onUploaded }) => {
   const {token} = useAuth();
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -40,13 +40,38 @@ const ImageUploadBox = () => {
   }
 
   const handleUpload = async (e) => {
-    ev.preventDefault();
+    e.preventDefault();
+    if (!file) {
+      setStatus('Choose an image first.');
+      return;
+    }
 
-    const data = new FormData();
-    data.append('file', file);
-    data.append('filename', name.trim());
-
-  }
+    try {
+      setStatus('Uploading...');
+      const res = await fetch('/api/images', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': file.type,
+          'x-filename': encodeURIComponent(name.trim() || file.name),
+        },
+        body: file, 
+      });
+      const result = await res.json();
+      if (!res.ok) {
+        setStatus(result.error || 'Upload failed');
+        return;
+      }
+      setStatus('Uploaded!');
+      setFile(null);
+      setName('');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      onUploaded?.(result);
+    } catch (err) {
+      console.error(err);
+      setStatus('Could not reach server');
+    }
+  };
 
   return (
     <div>

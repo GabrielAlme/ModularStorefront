@@ -1,12 +1,12 @@
 import express, { Router } from 'express';
 import pool from '../db.js';
-import { requireAuth } from '../auth.js';
+import { requireAuth } from '../middleware/requireAuth.js';
 
 // Lets a logged-in user upload images from their own computer. The images are stored in the
 // database (Heroku wipes files saved on disk), so they are saved along with the rest of the site.
 // Mounted at /api/images in server.js.
 
-const router = Router();
+const imageRouter = Router();
 
 const MAX_BYTES = 2 * 1024 * 1024; // 2 MB per image
 const MAX_IMAGES_PER_USER = 50;
@@ -23,7 +23,7 @@ export function detectType(buf) {
 }
 
 // POST /api/images   body = the raw image file, header Content-Type = the file's type
-router.post('/', requireAuth, express.raw({ type: ALLOWED_TYPES, limit: MAX_BYTES }), async (req, res) => {
+imageRouter.post('/', requireAuth, express.raw({ type: ALLOWED_TYPES, limit: MAX_BYTES }), async (req, res) => {
     if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
         return res.status(415).json({ error: 'Send a PNG, JPG, GIF or WebP image' });
     }
@@ -43,24 +43,24 @@ router.post('/', requireAuth, express.raw({ type: ALLOWED_TYPES, limit: MAX_BYTE
         `INSERT INTO images (user_id, content_type, filename, data)
          VALUES ($1, $2, $3, $4)
          RETURNING image_id, filename, content_type, octet_length(data) AS size`,
-        [req.user.id, contentType, filename, req.body]
+        [req.userId, contentType, filename, req.body]
     );
     res.status(201).json(rows[0]);
 });
 
 // GET /api/images/mine   the logged-in user's images (without the image bytes)
 // (this has to stay above /:id)
-router.get('/mine', requireAuth, async (req, res) => {
+imageRouter.get('/mine', requireAuth, async (req, res) => {
     const { rows } = await pool.query(
         `SELECT image_id, filename, content_type, octet_length(data) AS size, created_at
          FROM images WHERE user_id = $1 ORDER BY created_at DESC`,
-        [req.user.id]
+        [req.userId]
     );
     res.json(rows);
 });
 
 // GET /api/images/:id   public on purpose, so visitors can see the images on a site
-router.get('/:id', async (req, res) => {
+imageRouter.get('/:id', async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.sendStatus(404);
     const { rows } = await pool.query('SELECT content_type, data FROM images WHERE image_id = $1', [id]);
@@ -74,7 +74,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // DELETE /api/images/:id   only the owner can delete
-router.delete('/:id', requireAuth, async (req, res) => {
+imageRouter.delete('/:id', requireAuth, async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.sendStatus(404);
     const { rowCount } = await pool.query('DELETE FROM images WHERE image_id = $1 AND user_id = $2', [id, req.user.id]);
@@ -82,9 +82,9 @@ router.delete('/:id', requireAuth, async (req, res) => {
 });
 
 // Friendly message when an image is over the size limit
-router.use((err, req, res, next) => {
+imageRouter.use((err, req, res, next) => {
     if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Image is too large (2 MB maximum)' });
     next(err);
 });
 
-export default router;
+export default imageRouter;

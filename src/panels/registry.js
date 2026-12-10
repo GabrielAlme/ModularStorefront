@@ -19,6 +19,6 @@ export const PANELS = {
     6 : { title: "Page Display", component: PageDisplayPanel},
     7 : { title: "On Sale Display", component: SaleDisplayPanel },
     8 : { title: "Custom Shape Panel", component: ShapePanel},
-    //9 : { title: "Image Display", component: ImageDisplay },
+    9 : { title: "Image Display", component: ImageDisplay },
 
 }

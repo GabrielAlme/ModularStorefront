@@ -4,6 +4,7 @@ import storesRouter from './routes/stores.js';
 import productsRouter from './routes/products.js';
 import layoutsRouter from './routes/layouts.js';
 import usersRouter from './routes/users.js';
+import imageRouter from './routes/cloudinaryImages.js';
 import { requireAuth } from './middleware/requireAuth.js';
 import { createUser, loginUser, getUserStores } from './routes/userQueries.js';
 import jwt from 'jsonwebtoken'
@@ -23,6 +24,7 @@ api.use('/stores', storesRouter);
 api.use('/products', productsRouter);
 api.use('/layouts', layoutsRouter);
 api.use('/users', usersRouter);
+api.use('/images', imageRouter)
 
 //Post method for the signup page
 api.post("/signup", async (req, res) => {

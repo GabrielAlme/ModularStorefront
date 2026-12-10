@@ -58,6 +58,5 @@ Other node packages that need to be installed to use this code locally:
  - npm install jsonwebtoken (api authorization for user functionality)
  - npm install jwt-decode (decoding tool for web tokens)
  - npm install obscenity (profanity detection)
- - npm install cors (cross origin requests)
- - npm install express-fileupload (for uploading files more easily)
+ - npm install cloudinary (image storage)
 
