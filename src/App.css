@@ -1134,10 +1134,23 @@ body,
 
 .text-settings {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: auto;
   align-items: center;
   gap: 4px;
 }
-
+.text-setting-btn {
+  margin-left: .5rem;
+  padding: 0px 10px;
+  height: auto;
+  width: auto;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-family: Arial;
+  background-color: var(--control-bg);
+  cursor: pointer;
+}
 .text-setting-btn.active {
   background: var(--hover-bg);
 }
@@ -1185,4 +1198,22 @@ body,
 .paged-number.active {
   background: var(--hover-bg);
   font-weight: bold;
+}
+.settings-text_box {
+  width: auto;
+  height: 0.15rem;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin: 5px;
+  font-size: 0.95rem;
+  font-family: Arial;
+  background-color: var(--control-bg);
+}
+.settings-dropbox {
+  text-align: center;
+  cursor: 'pointer';
+  border: 2px solid #111111;
+  border-radius: 8px;
+  width: auto;
+  height: auto;
 }
