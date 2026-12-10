@@ -14,7 +14,7 @@ const HeaderPanel = ({ data, onChange, error, editable}) => {
 
   return (
     <div>
-      <FilteredTextArea settings={{ align: data?.align ?? "left", fontSize: data?.fontSize ?? DEFAULT_SIZE, font: data?.font ?? "Times New Roman" }} style={style} onSettingsChange={update} className="header-area-panel" value={text} onChange={(e) => onChange({ text: e.target.value })} placeholder="Your text here" error={error}/>
+      <FilteredTextArea settings={{ align: data?.align ?? "left", fontSize: data?.fontSize ?? DEFAULT_SIZE, font: data?.font ?? "Times New Roman" }} style={style} onSettingsChange={update} className="header-area-panel" value={text} onChange={(e) => update({ text: e.target.value })} placeholder="Your text here" error={error}/>
     </div>
   )
 }
