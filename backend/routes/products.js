@@ -23,17 +23,28 @@ const router = Router();
 
 router.get("/", async (req, res) => {
     try {
+        const conditions = [];
+        const params = [];
+
         if (req.query.ids) {
             const ids = req.query.ids.split(",").map(Number).filter(Number.isInteger);
-            const { rows } = await pool.query(
-                "SELECT product_id, product_name, description, price, image_url FROM products WHERE product_id = ANY($1)",
-                [ids]
-            );
-            return res.json(rows);
+            params.push(ids);
+            conditions.push(`p.product_id = ANY($${params.length})`);
         }
 
+        if (req.query.onSale === "true") {
+            conditions.push("s.sale_price > 0 AND s.sale_price < 100");
+        }
+
+        const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
         const { rows } = await pool.query(
-            "SELECT product_id, product_name, description, price, image_url FROM products ORDER BY product_name"
+            `SELECT p.product_id, p.product_name, p.description, p.price, p.image_url, s.sale_price
+             FROM products p
+             LEFT JOIN on_sale s ON s.product_id = p.product_id AND s.store_id = 0
+             ${where}
+             ORDER BY p.product_name`,
+            params
         );
         res.json(rows);
     } catch (err) {

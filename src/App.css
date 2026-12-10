@@ -47,6 +47,7 @@
   --modal-danger-hover: #b91c1c;
 
   --panel-gap: 1.5rem;
+  --sale-red: #d32f2f;
 }
 
 body {
@@ -963,8 +964,12 @@ textarea.header-area-panel {
 
 .product-toolbar {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
+}
+
+.product-toolbar h3 {
+  margin: 0;
 }
 
 .mosaic-window-body .product-display {
@@ -1099,4 +1104,18 @@ textarea.header-area-panel {
   display: flex;
   flex-direction: row;
   align-items: center;
+}
+
+.price-sale {
+  color: var(--sale-red);
+  font-weight: bold;
+}
+
+.price-badge {
+  background: var(--sale-red);
+  color: white;
+  font-size: 0.8em;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 4px;
 }
