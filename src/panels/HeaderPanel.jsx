@@ -8,7 +8,7 @@ const HeaderPanel = ({ data, onChange, error, editable}) => {
     const style = textStyle(data, DEFAULT_SIZE);
 
     if (!editable) {
-        return <p className="header-text-area">{text}</p>;
+        return <p className="header-text-area" style={style}>{text}</p>;
     }
 
 

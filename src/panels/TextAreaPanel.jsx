@@ -8,7 +8,7 @@ const TextAreaPanel = ({ data, onChange, editable, error }) => {
     const style = textStyle(data, DEFAULT_SIZE);
 
     if (!editable) {
-        return <p className="page-text-area">{text}</p>;
+        return <p className="page-text-area" style={style}>{text}</p>;
     }
 
 
