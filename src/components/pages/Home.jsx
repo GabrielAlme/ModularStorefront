@@ -5,7 +5,7 @@ const Home = () => {
 
   const {user} = useAuth();
   return (
-    <div class="homeText">
+    <div className="homeText">
         <h1>Modular StoreFront</h1>
         <h2>{user ? `Hello ${user.username}` : 'Welcome, guest'}</h2>
         <h3>Welcome to the Modular Storefront!</h3>

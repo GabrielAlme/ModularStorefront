@@ -1,0 +1,43 @@
+import { useState, useEffect } from "react";
+import { ALIGNMENTS } from "../functions/textStyle";
+
+const TextSettings = ({ align, fontSize, onChange }) => {
+  const [draftSize, setDraftSize] = useState(String(fontSize));
+
+  useEffect(() => {
+    setDraftSize(String(fontSize));
+  }, [fontSize]);
+
+  const applySize = () => {
+    const size = Math.min(96, Math.max(8, Number(draftSize) || fontSize));
+    setDraftSize(String(size));
+    onChange({ fontSize: size });
+  };
+
+  return (
+    <div className="text-settings">
+      {ALIGNMENTS.map((a) => (
+        <button
+          key={a}
+          className={align === a ? "text-setting-btn active" : "text-setting-btn"}
+          onClick={() => onChange({ align: a })}
+        >
+          {a}
+        </button>
+      ))}
+        <input
+          type="number"
+          min={8}
+          max={96}
+          value={draftSize}
+          onChange={(e) => setDraftSize(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") applySize(); }}
+        />
+      <button onClick={applySize} disabled={draftSize === String(fontSize)}>
+        Change font
+      </button>
+    </div>
+  );
+};
+
+export default TextSettings;
