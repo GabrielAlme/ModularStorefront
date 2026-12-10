@@ -42,7 +42,7 @@ const PageHeightSetting = ({ value, onChange }) => {
                     {label}
                 </label>
             ))}
-            <button type="submit" disabled={unchanged}>Set Height</button>
+            <button className="nav_btn" type="submit" disabled={unchanged}>Set Height</button>
         </form>
     );
 };

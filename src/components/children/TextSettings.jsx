@@ -26,6 +26,7 @@ const TextSettings = ({ align, fontSize, font, onChange }) => {
         </button>
       ))}
         <input
+          className="settings-text_box"
           type="number"
           min={8}
           max={96}
@@ -33,10 +34,10 @@ const TextSettings = ({ align, fontSize, font, onChange }) => {
           onChange={(e) => setDraftSize(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") applySize(); }}
         />
-      <button onClick={applySize} disabled={draftSize === String(fontSize)}>
+      <button className="text-setting-btn" onClick={applySize} disabled={draftSize === String(fontSize)}>
         Change font
       </button>
-        <select value={font} onChange={(e) => onChange({ font: e.target.value })}>
+        <select className="settings-dropbox" value={font} onChange={(e) => onChange({ font: e.target.value })}>
             {Object.entries(FONTS).map(([key, { label }]) => (
             <option key={key} value={key}>{label}</option>
         ))}
