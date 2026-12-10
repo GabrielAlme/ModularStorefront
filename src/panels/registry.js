@@ -9,7 +9,7 @@ import CarouselDisplayPanel from "./CarouselDisplayPanel"
 
 // Never reuse, reorder, or delete a number. Retired panels keep their slot.
 export const PANELS = {
-    //1 : { title: "Image Display", component: ImageDisplay },
+    1 : { title: "Image Display", component: ImageDisplay },
     2 : { title: "Header", component: HeaderPanel },
     3 : { title: "On Sale", component: Placeholder },
     4 : { title: "Display", component: DisplayPanel },
